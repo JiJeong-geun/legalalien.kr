@@ -194,15 +194,15 @@ function thread(pid){var all=S.comments.filter(function(c){return c.postId===pid
 tops.forEach(function(c){var reps=all.filter(function(r){return r.parentId===c.id});if(c.deleted&&!reps.length)return;box.append(cmtItem(c,false));if(reps.length)box.append(h("div",{class:"rep"},reps.map(function(r){return cmtItem(r,true)})))});return box}
 function cmtItem(c,isRep){var q=t(),mine=uid&&c.uid===uid,topId=isRep?c.parentId:c.id,wrap=h("div",{class:"cm"});
 if(c.deleted){wrap.append(h("div",{class:"sub",text:q.deleted}));return wrap}
-var col=h("div",null,h("div",{class:"bub"},h("b",{text:nameOf(c.uid,c.nick)}),h("span",{class:"t",text:ago(c.ts)}),h("div",{class:"body"},c.to?h("span",{class:"to",text:"@"+c.to}):null,c.body)),
-h("div",{class:"acts"},likeBtn(c.id),h("button",{class:"lnk",type:"button",onclick:function(){if(!needLogin())return;draft.to={id:topId,nick:isRep?nameOf(c.uid,c.nick):null,cid:c.id};draft.r="";focusReply=true;refresh(true)}},q.reply),mine?h("button",{class:"lnk del",type:"button",onclick:function(){delComment(c)}},q.del):null));
+var col=h("div",null,h("div",{class:"bub"},h("b",{text:nameOf(c.uid,c.nick)}),h("span",{class:"t",text:ago(c.ts)}),h("div",{class:"body"},c.to?h("span",{class:"to",text:"@"+nameOf(c.toUid,c.to)}):null,c.body)),
+h("div",{class:"acts"},likeBtn(c.id),h("button",{class:"lnk",type:"button",onclick:function(){if(!needLogin())return;draft.to={id:topId,nick:isRep?nameOf(c.uid,c.nick):null,uid:isRep?c.uid:null,cid:c.id};draft.r="";focusReply=true;refresh(true)}},q.reply),mine?h("button",{class:"lnk del",type:"button",onclick:function(){delComment(c)}},q.del):null));
 if(draft.to&&draft.to.cid===c.id){var rb=h("textarea",{class:"in",id:"rbox",maxlength:"1000",placeholder:q.replyTo+" "+nameOf(c.uid,c.nick)});rb.value=draft.r;rb.addEventListener("input",function(){draft.r=rb.value});
-col.append(h("div",{style:"margin-top:8px"},rb,h("div",{class:"row",style:"justify-content:flex-end;margin-top:8px"},h("button",{class:"btn ghost sm",type:"button",onclick:function(){draft.to=null;refresh(true)}},q.cancel),h("button",{class:"btn sm",type:"button",onclick:function(){addComment(c.postId,draft.to.id,draft.r,draft.to.nick,function(){draft.to=null;draft.r=""})}},q.send))))}
+col.append(h("div",{style:"margin-top:8px"},rb,h("div",{class:"row",style:"justify-content:flex-end;margin-top:8px"},h("button",{class:"btn ghost sm",type:"button",onclick:function(){draft.to=null;refresh(true)}},q.cancel),h("button",{class:"btn sm",type:"button",onclick:function(){addComment(c.postId,draft.to.id,draft.r,draft.to.nick,function(){draft.to=null;draft.r=""},draft.to.uid)}},q.send))))}
 wrap.append(avatarU(c.uid,c.nick,isRep?28:34),col);return wrap}
-function addComment(pid,parent,text,to,done){if(!needLogin())return;text=(text||"").trim();if(!text)return;
+function addComment(pid,parent,text,to,done,toUid){if(!needLogin())return;text=(text||"").trim();if(!text)return;
 var id=uuid(),nick=myNick(),body=text.slice(0,1000);
-S.comments.push({id:id,postId:pid,parentId:parent||null,body:body,nick:nick,uid:uid,ts:Date.now(),to:to||"",deleted:false});done();refresh(true);
-sb.from("comments").insert({id:id,post_id:pid,parent_id:parent||null,body:body,nick:nick,to_nick:to||""}).then(function(r){if(r.error){toast(t().saveFail);loadAll()}})}
+S.comments.push({id:id,postId:pid,parentId:parent||null,body:body,nick:nick,uid:uid,ts:Date.now(),to:to||"",toUid:toUid||null,deleted:false});done();refresh(true);
+sb.from("comments").insert({id:id,post_id:pid,parent_id:parent||null,body:body,nick:nick,to_nick:to||"",to_uid:toUid||null}).then(function(r){if(r.error){toast(t().saveFail);loadAll()}})}
 function delComment(c){if(!confirm(t().confirmDel))return;c.deleted=true;c.body="";refresh(true);sb.from("comments").update({deleted:true,body:""}).eq("id",c.id).then(function(){})}
 function delPost(p){if(!confirm(t().confirmDel))return;S.posts=S.posts.filter(function(x){return x.id!==p.id});closePost();
 sb.from("posts").delete().eq("id",p.id).then(function(r){if(r.error){toast(t().saveFail);loadAll()}else if(p.photos&&p.photos.length)sb.storage.from(BUCKET).remove(p.photos)})}
@@ -315,7 +315,7 @@ h("div",{class:"row",style:"justify-content:space-between;margin-top:8px"},h("bu
 /* ---------- data ---------- */
 function okPath(x){return typeof x==="string"&&/^[0-9a-f-]{36}\/[0-9a-f-]{36}\.jpg$/.test(x)}
 function mapPost(p){return{id:p.id,title:p.title||"",body:p.body||"",cat:LEGACY[p.cat]||p.cat,nick:p.nick||"",uid:p.user_id,ts:Date.parse(p.created_at),photos:(p.photos||[]).filter(okPath)}}
-function mapComment(c){return{id:c.id,postId:c.post_id,parentId:c.parent_id,body:c.body||"",nick:c.nick||"",uid:c.user_id,ts:Date.parse(c.created_at),to:c.to_nick||"",deleted:!!c.deleted}}
+function mapComment(c){return{id:c.id,postId:c.post_id,parentId:c.parent_id,body:c.body||"",nick:c.nick||"",uid:c.user_id,ts:Date.parse(c.created_at),to:c.to_nick||"",toUid:c.to_uid||null,deleted:!!c.deleted}}
 function loadAll(){if(!sb)return Promise.resolve();
 return Promise.all([sb.from("posts").select("*").order("created_at",{ascending:false}).limit(200),sb.from("comments").select("*").order("created_at",{ascending:true}).limit(1000),sb.from("likes").select("target_id,user_id").limit(1000),sb.from("profiles").select("*").order("created_at",{ascending:false}).limit(1000)]).then(function(r){
 var err=r[0].error||r[1].error||r[2].error||r[3].error;if(err)throw err;var mineP=uid?PR[uid]:null;PR={};r[3].data.forEach(function(p){PR[p.user_id]=p});if(mineP&&!PR[mineP.user_id])PR[mineP.user_id]=mineP;
