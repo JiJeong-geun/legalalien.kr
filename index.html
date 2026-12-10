@@ -165,11 +165,14 @@ button,button *,.btn,.btn *,.pill,.fab,.logo,.lnk,.chk{font-weight:400!important
 a.tip{display:block;color:inherit;text-decoration:none}
 @media (hover:hover){.tips{scrollbar-width:thin;scrollbar-color:var(--line) transparent}.tips::-webkit-scrollbar{display:block;height:6px}.tips::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}}
 #bizfoot{max-width:720px;margin:0 auto;padding:8px 16px 24px;text-align:center;color:#b0b0ba;font-size:11.5px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}#bizfoot p{margin:0}
-@media (max-width:759px){#bizfoot{padding-bottom:calc(var(--bn,58px) + 28px)}}
+@media (max-width:759px){#bizfoot{padding-bottom:calc(var(--bn,58px) + 92px)}}
 @media (prefers-color-scheme:dark){#bizfoot{color:#6f6c8a}}
+#bizfoot a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.agree{display:flex;flex-direction:column;gap:10px;margin:10px 0 12px;font-size:13px;line-height:1.55;color:var(--muted);text-align:left;word-break:keep-all}.agree input{margin-top:3px;flex:0 0 auto}.agree a{color:var(--brand)}
+.btn.login-go:disabled{background:#d9d9e0;border-color:#d9d9e0;color:#8c8aa3;opacity:1;cursor:not-allowed}@media (prefers-color-scheme:dark){.btn.login-go:disabled{background:#2c2840;border-color:#2c2840;color:#7d7a99}}
 </style>
 <main id="app" aria-live="polite"></main>
-<footer id="bizfoot"><p>회사명 : 과감하게 | 대표자 : 지정근 | 소재지 : 경기도 안산시 단원구 고잔2길 45, 7층 701-401호 (고잔동, 코스모프라자)</p><p><span style="white-space:nowrap">사업자 등록번호 : 337-03-03064</span> | <span style="white-space:nowrap">통신판매신고번호 :</span> <span style="white-space:nowrap">제 2024-경기안산-0814 호</span></p><p>고객 문의 : 0507-1382-3415</p></footer>
+<footer id="bizfoot"><p>회사명 : 과감하게 | 대표자 : 지정근 | 소재지 : 경기도 안산시 단원구 고잔2길 45, 7층 701-401호 (고잔동, 코스모프라자)</p><p><span style="white-space:nowrap">사업자 등록번호 : 337-03-03064</span> | <span style="white-space:nowrap">통신판매신고번호 :</span> <span style="white-space:nowrap">제 2024-경기안산-0814 호</span></p><p>고객 문의 : 0507-1382-3415</p><p><a href="terms.html">이용 약관</a> | <a href="privacy.html">개인정보 처리방침</a></p></footer>
 <div id="fab"></div>
 <nav class="bnav" id="bnav" aria-label="Main"></nav>
 <div id="layer"></div>
