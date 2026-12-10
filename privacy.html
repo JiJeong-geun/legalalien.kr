@@ -39,6 +39,7 @@ html[data-l=ko] [lang=en],html[data-l=en] [lang=ko]{display:none}
 <tr><td>마케팅 수신 동의 (선택)</td><td>동의 여부, 동의·철회 일시 (이메일 주소는 위 항목을 이용)</td><td>가입 시 체크하거나 마이페이지에서 직접 변경</td></tr>
 <tr><td>이용자가 올리는 콘텐츠</td><td>게시글, 댓글, 대댓글, 좋아요, 첨부 사진</td><td>서비스 이용 중 직접 작성·업로드</td></tr>
 <tr><td>문제 제보 (선택)</td><td>제보 유형, 장소, 상세 내용, 사용 언어</td><td>"문제 제보하기" 양식에 직접 입력</td></tr>
+<tr><td>닉네임 변경 이력</td><td>변경 전·후 닉네임, 변경 일시</td><td>닉네임을 바꿀 때 서버가 자동 기록 (부정 이용·사칭 대응과 분쟁 확인용으로 운영자만 열람)</td></tr>
 <tr><td>부정 이용 제재 기록 (해당 시)</td><td>이메일 주소의 단방향 암호화 값(해시), 제재 사유, 제재 일시</td><td>사기·스팸 등으로 제재받은 회원이 탈퇴할 때 운영자가 자동 생성 (이메일 주소 원문은 남기지 않습니다)</td></tr>
 <tr><td>자동 수집</td><td>접속 기록, IP 주소, 브라우저·기기 정보, 서비스 이용 기록</td><td>서비스 이용 과정에서 서버와 인프라에 자동 생성</td></tr>
 </table></div>
@@ -56,6 +57,7 @@ html[data-l=ko] [lang=en],html[data-l=en] [lang=ko]{display:none}
 <ul><li>회원 정보(이메일·닉네임·프로필): 회원 탈퇴 또는 삭제 요청 시까지. 요청을 받으면 지체 없이 파기합니다.</li>
 <li>게시글·댓글·사진: 이용자가 삭제할 때까지. 회원 탈퇴 시 작성한 게시글·댓글·좋아요·사진은 함께 삭제되며, 내 글에 다른 이용자가 남긴 댓글도 함께 삭제됩니다.</li>
 <li>문제 제보: 처리 완료 후 6개월간 보관한 뒤 파기합니다.</li>
+<li>닉네임 변경 이력: 회원 탈퇴 시 함께 삭제합니다.</li>
 <li>마케팅 수신 동의 정보: 동의를 철회하거나 탈퇴할 때까지. 철회 후에는 마케팅 정보를 보내지 않습니다.</li>
 <li>접속 기록(IP 주소, 접속 일시 등): 「통신비밀보호법」에 따라 3개월간 보관한 뒤 파기합니다.</li>
 <li>부정 이용 제재 기록: 사기·스팸 등으로 제재받은 회원이 탈퇴하는 경우, 같은 사람이 다시 가입해 피해를 반복하는 것을 막기 위해 이메일 해시값·제재 사유·일시만 탈퇴 후 6개월간 보관한 뒤 파기합니다. 이 기록이 남아 있는 동안에는 같은 이메일로 다시 가입할 수 없습니다.</li>
@@ -116,6 +118,7 @@ html[data-l=ko] [lang=en],html[data-l=en] [lang=ko]{display:none}
 <tr><td>Marketing consent (optional)</td><td>Whether you agreed, and when you agreed or withdrew (your email address from above is used)</td><td>Checked at sign-up, or changed by you on the My page tab</td></tr>
 <tr><td>Content you post</td><td>Posts, comments, replies, likes, attached photos</td><td>Written or uploaded by you while using the Service</td></tr>
 <tr><td>Problem reports (optional)</td><td>Report type, place, details, language used</td><td>Entered by you in the "Report a problem" form</td></tr>
+<tr><td>Nickname change history</td><td>Nickname before and after, date and time of the change</td><td>Recorded automatically by the server when you change your nickname (only the Operator can see it, to deal with abuse, impersonation and disputes)</td></tr>
 <tr><td>Abuse sanction record (if applicable)</td><td>A one-way encrypted value (hash) of your email address, the reason for the sanction, and the date</td><td>Created automatically by the Operator when a member who was sanctioned for fraud, spam, etc. leaves the Service (the email address itself is not kept)</td></tr>
 <tr><td>Collected automatically</td><td>Access logs, IP address, browser and device information, usage records</td><td>Generated automatically on servers and infrastructure while you use the Service</td></tr>
 </table></div>
@@ -133,6 +136,7 @@ html[data-l=ko] [lang=en],html[data-l=en] [lang=ko]{display:none}
 <ul><li>Member information (email, nickname, profile): until you leave the Service or ask us to delete it. We destroy it without delay after a request.</li>
 <li>Posts, comments, photos: until you delete them. When you leave the Service, the posts, comments, likes and photos you added are deleted too, including other members' comments on your posts.</li>
 <li>Problem reports: kept for 6 months after handling, then destroyed.</li>
+<li>Nickname change history: deleted when you leave the Service.</li>
 <li>Marketing consent information: until you withdraw consent or leave the Service. After you withdraw, we stop sending marketing information.</li>
 <li>Access logs (IP address, access time, etc.): kept for 3 months under the Protection of Communications Secrets Act, then destroyed.</li>
 <li>Abuse sanction records: if a member who was sanctioned for fraud, spam, etc. leaves the Service, we keep only the email hash, the reason and the date for 6 months after leaving, to stop the same person from rejoining and causing repeated harm, then destroy them. While this record exists, the same email cannot be used to sign up again.</li>
