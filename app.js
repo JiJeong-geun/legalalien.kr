@@ -27,7 +27,7 @@ safeT:"📢 Report a problem",safeS:"Met a broker, unpaid wages or an unsafe wor
 rType:"What happened?",rTypes:["Broker or fake job offer","Unpaid or low wages","Unsafe or abusive workplace","Other"],rPlace:"Company or place (optional)",rText:"Details",rSend:"Send report",rDone:"Thank you. Your report was sent privately.",
 legal:"We can't give legal advice or act as an official authority. In an emergency call 112 (police) or 119. For wage problems call 1350.",
 newQ:"Write a post",warnQ:"Be kind to each other. Don't share passport or ARC numbers, and never pay anyone to get you a job. Posts come from other members and are not legal advice.",
-nick:"Nickname (optional)",nickPh:"Anonymous alien",topic:"Topic",title:"Title",body:"Say something…",photos:"Add photos (up to 3)",lpLoad:"Loading link preview…",lpRemove:"Remove link preview",post:"Post",cancel:"Cancel",
+nick:"Nickname (optional)",nickPh:"Anonymous alien",topic:"Topic",title:"Title",body:"Say something…",photos:"Add photos (up to 3)",noticeT:"📢 Notices",noticeMore:"Show all",noticeLess:"Show less",noticePin:"Pinned",noticeClose:"Close",lpLoad:"Loading link preview…",lpRemove:"Remove link preview",post:"Post",cancel:"Cancel",
 comments:"Comments",cwrite:"Add a comment…",send:"Send",reply:"Reply",replyTo:"Reply to",del:"Delete",back:"Back",anon:"Anonymous alien",deleted:"This comment was deleted",
 justNow:"just now",ago:function(n,u){return n+({m:"m",h:"h",d:"d"})[u]+" ago"},
 loading:"Loading…",fail:"Could not load the community right now.",notConf:"The community isn't connected yet. The tips still work.",
@@ -56,7 +56,7 @@ safeT:"📢 문제 제보하기",safeS:"브로커, 임금 체불, 위험한 일�
 rType:"어떤 일이었나요?",rTypes:["브로커 또는 허위 일자리","임금 체불·최저임금 미만","위험하거나 부당한 일터","기타"],rPlace:"업체 또는 장소 (선택)",rText:"자세한 내용",rSend:"제보하기",rDone:"감사합니다. 제보가 비공개로 전달되었습니다.",
 legal:"법률 자문이나 공식 기관의 역할은 할 수 없어요. 긴급할 때는 112(경찰), 119로, 임금 문제는 1350으로 연락하세요.",
 newQ:"글쓰기",warnQ:"서로 따뜻하게 대해 주세요. 여권·외국인등록증 번호는 공유하지 말고, 일자리를 구해준다며 돈을 요구하는 사람에게 돈을 주지 마세요. 글은 다른 이용자가 남긴 것이며 법률 자문이 아닙니다.",
-nick:"닉네임 (선택)",nickPh:"익명의 외계인",topic:"주제",title:"제목",body:"하고 싶은 말을 적어보세요…",photos:"사진 추가 (최대 3장)",lpLoad:"링크 미리보기를 불러오는 중…",lpRemove:"링크 미리보기 제거",post:"등록",cancel:"취소",
+nick:"닉네임 (선택)",nickPh:"익명의 외계인",topic:"주제",title:"제목",body:"하고 싶은 말을 적어보세요…",photos:"사진 추가 (최대 3장)",noticeT:"📢 공지사항",noticeMore:"전체 보기",noticeLess:"접기",noticePin:"고정된 공지",noticeClose:"닫기",lpLoad:"링크 미리보기를 불러오는 중…",lpRemove:"링크 미리보기 제거",post:"등록",cancel:"취소",
 comments:"댓글",cwrite:"댓글을 남겨보세요…",send:"등록",reply:"답글",replyTo:"답글 대상",del:"삭제",back:"뒤로",anon:"익명의 외계인",deleted:"삭제된 댓글입니다",
 justNow:"방금",ago:function(n,u){return n+({m:"분",h:"시간",d:"일"})[u]+" 전"},
 loading:"불러오는 중…",fail:"지금은 커뮤니티를 불러올 수 없어요.",notConf:"커뮤니티가 아직 연결되지 않았어요. 꿀팁은 계속 볼 수 있어요.",
@@ -179,11 +179,38 @@ res)}
 function postRow(p,thumb){var q=t(),cn=q.cat[p.cat]||q.cat.talk,ttl=p.title||p.body.split("\n")[0].slice(0,80),n=p.photos?p.photos.length:0,
 th=thumb?h("div",{class:"pthumb"},n?photoImg(p.photos[0]):h("span",{text:"👽"})):null;
 return h("article",{class:"prow",tabindex:"0",role:"button",onclick:function(){openPost(p)},onkeydown:function(e){if(e.key==="Enter")openPost(p)}},th,h("div",{class:"pmain"},h("b",{class:"pt",text:ttl}),h("small",{text:cn.replace(/^\S+\s+/,"")+" · "+nameOf(p.uid,p.nick)+" · "+ago(p.ts)}),h("div",{class:"pcnt","aria-label":"♥ "+likeN(p.id)+", 💬 "+(CC[p.id]||0)},h("span",null,h("i",{text:"♥"}),String(likeN(p.id))),h("span",null,h("i",{text:"💬"}),String(CC[p.id]||0)))))}
+/* ---------- notices (written in the admin page) ---------- */
+var NT=[],ntOpen=false,NTIMG=/^[0-9a-f-]{36}\.(jpg|png|webp|gif)$/;
+function ntImgUrl(path){return sb.storage.from("notice-images").getPublicUrl(path).data.publicUrl}
+function cleanNotice(x){if(!x||typeof x.id!=="string"||typeof x.title!=="string"||!x.title.trim())return null;var ts=Date.parse(x.publish_at);
+return{id:x.id,title:x.title.slice(0,120),body:typeof x.body==="string"?x.body.slice(0,5000):"",photos:(Array.isArray(x.photos)?x.photos:[]).filter(function(f){return typeof f==="string"&&NTIMG.test(f)}).slice(0,5),pinned:x.pinned===true,lang:x.lang==="en"||x.lang==="ko"?x.lang:"all",ts:isNaN(ts)?Date.now():ts}}
+function loadNotices(){if(!sb)return;sb.rpc("public_notices").then(function(r){if(r.error||!Array.isArray(r.data))return;NT=r.data.map(cleanNotice).filter(Boolean);
+if(view==="main"&&open===null&&!document.getElementById("layer").firstChild)render()},function(){})}
+function ntList(){return NT.filter(function(n){return n.lang==="all"||n.lang===lang}).sort(function(a,b){return (b.pinned-a.pinned)||b.ts-a.ts})}
+function linkText(text){var f=document.createDocumentFragment(),re=/https?:\/\/[^\s<>"'`]+/gi,i=0,m;text=String(text||"");
+while((m=re.exec(text))){var u=m[0].replace(/[.,;:!?)\]}>]+$/,""),at=m.index;if(at>i)f.append(text.slice(i,at));
+if(u.length>=8){f.append(h("a",{href:u,target:"_blank",rel:"noopener noreferrer nofollow ugc",text:u}));i=at+u.length;re.lastIndex=i}else{f.append(m[0]);i=at+m[0].length}}
+if(i<text.length)f.append(text.slice(i));return f}
+function openNotice(n){var q=t(),back=document.activeElement;
+try{if(sb&&!ss("la_ntv_"+n.id)){ss("la_ntv_"+n.id,"1");sb.rpc("notice_view",{p_id:n.id}).then(function(){},function(){})}}catch(e){}
+function shut(){closeLayer();if(back&&back.focus)try{back.focus()}catch(e){}}
+var x=h("button",{class:"ntclose",type:"button","aria-label":q.noticeClose,onclick:shut},"×");
+var sh=h("div",{class:"sheet ntsheet",role:"dialog","aria-modal":"true","aria-label":n.title},x,
+h("small",{class:"ntdate"},n.pinned?"📌 ":"",nickDate(n.ts)),h("h2",{class:"h2",style:"margin:6px 0 12px;padding-right:34px",text:n.title}),
+n.body?h("div",{class:"body ntbody"},linkText(n.body)):null,
+n.photos.length?h("div",{class:"photos"},n.photos.map(function(f){var u=ntImgUrl(f),im=h("img",{alt:"",loading:"lazy",src:u});im.addEventListener("click",function(){lightbox(u)});return im})):null);
+var ov=h("div",{class:"ov",onclick:function(e){if(e.target===ov)shut()}},sh);layer(ov);x.focus()}
+function noticeRow(n){var q=t();return h("article",{class:"prow ntrow"+(n.pinned?" pin":""),tabindex:"0",role:"button",onclick:function(){openNotice(n)},onkeydown:function(e){if(e.key==="Enter")openNotice(n)}},
+h("div",{class:"pmain"},h("b",{class:"pt"},n.pinned?h("span",{class:"pinic","aria-label":q.noticePin,text:"📌 "}):null,n.title),h("small",{text:nickDate(n.ts)+(n.photos.length?" · 📷 "+n.photos.length:"")})))}
+function noticeSec(){var q=t(),l=ntList();if(!l.length)return null;var show=ntOpen?l:l.slice(0,5);
+return h("section",{class:"stack ntsec","aria-label":q.noticeT},h("div",{class:"row",style:"justify-content:space-between"},h("h2",{class:"h2",style:"margin:0",text:q.noticeT}),
+l.length>5?h("button",{class:"lnk",type:"button","aria-expanded":String(ntOpen),onclick:function(){ntOpen=!ntOpen;render()}},ntOpen?q.noticeLess:q.noticeMore+" ("+l.length+")"):null),
+h("div",{class:"plist"},show.map(noticeRow)))}
 function vHome(){var q=t(),score=function(p){return likeN(p.id)*2+(CC[p.id]||0)},secs=[];
 CATS.forEach(function(c){var l=S.posts.filter(function(p){return p.cat===c}).sort(function(a,b){return score(b)-score(a)||b.ts-a.ts}).slice(0,3);
 secs.push(h("section",{class:"stack catsec"},h("div",{class:"row",style:"justify-content:space-between"},h("h2",{class:"h2",style:"margin:0",text:q.cat[c].replace(/^\S+\s+/,"")}),h("button",{class:"lnk",type:"button",onclick:function(){fcat=c;sort="top";go("home")}},q.seeMore+" →")),l.length?l.map(postCard):h("div",{class:"card empty",text:q.noCatPosts})))});
 return h("div",{class:"stack"},
-h("section",{class:"greet"},h("h1",{text:q.heroT}),h("p",{text:q.heroS})),
+h("section",{class:"greet"},h("h1",{text:q.heroT}),h("p",{text:q.heroS})),noticeSec(),
 h("div",{class:"hot"},h("div",{class:"hotrow"},h("span",{class:"hotic","aria-hidden":"true",text:"🔥"}),h("b",{text:q.hotT}))),
 secs.length?secs:h("div",{class:"card empty",text:statusText(q.noQ)}))}
 var listY=0;
@@ -371,7 +398,7 @@ function loadAll(){if(!sb)return Promise.resolve();
 return Promise.all([sb.from("posts").select("*").order("created_at",{ascending:false}).limit(200),sb.from("comments").select("*").order("created_at",{ascending:true}).limit(1000),sb.from("likes").select("target_id,user_id").limit(1000),sb.from("profiles").select("*").order("created_at",{ascending:false}).limit(1000)]).then(function(r){
 var err=r[0].error||r[1].error||r[2].error||r[3].error;if(err)throw err;var mineP=uid?PR[uid]:null;PR={};r[3].data.forEach(function(p){PR[p.user_id]=p});if(mineP&&!PR[mineP.user_id])PR[mineP.user_id]=mineP;
 S.posts=r[0].data.map(mapPost);S.comments=r[1].data.map(mapComment);S.likes=r[2].data.map(function(l){return{t:l.target_id,u:l.user_id}});S.ok=true;timedOut=false;refresh()}).catch(function(){timedOut=true;refresh()})}
-function connect(){if(!sb){render();return}loadPopups();
+function connect(){if(!sb){render();return}loadPopups();loadNotices();
 sb.auth.getSession().then(function(r){setUser(r.data&&r.data.session?r.data.session.user:null)});
 sb.auth.onAuthStateChange(function(ev,s){var u=s?s.user:null;if((u&&u.id)!==uid)setUser(u)});
 loadAll();
