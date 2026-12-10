@@ -314,7 +314,7 @@ function okPath(x){return typeof x==="string"&&/^[0-9a-f-]{36}\/[0-9a-f-]{36}\.j
 function mapPost(p){return{id:p.id,title:p.title||"",body:p.body||"",cat:LEGACY[p.cat]||p.cat,nick:p.nick||"",uid:p.user_id,ts:Date.parse(p.created_at),photos:(p.photos||[]).filter(okPath)}}
 function mapComment(c){return{id:c.id,postId:c.post_id,parentId:c.parent_id,body:c.body||"",nick:c.nick||"",uid:c.user_id,ts:Date.parse(c.created_at),to:c.to_nick||"",deleted:!!c.deleted}}
 function loadAll(){if(!sb)return Promise.resolve();
-return Promise.all([sb.from("posts").select("*").order("created_at",{ascending:false}).limit(200),sb.from("comments").select("*").order("created_at",{ascending:true}).limit(1000),sb.from("likes").select("target_id,user_id").limit(1000),sb.from("profiles").select("*").limit(1000)]).then(function(r){
+return Promise.all([sb.from("posts").select("*").order("created_at",{ascending:false}).limit(200),sb.from("comments").select("*").order("created_at",{ascending:true}).limit(1000),sb.from("likes").select("target_id,user_id").limit(1000),sb.from("profiles").select("*").order("created_at",{ascending:false}).limit(1000)]).then(function(r){
 var err=r[0].error||r[1].error||r[2].error||r[3].error;if(err)throw err;var mineP=uid?PR[uid]:null;PR={};r[3].data.forEach(function(p){PR[p.user_id]=p});if(mineP&&!PR[mineP.user_id])PR[mineP.user_id]=mineP;
 S.posts=r[0].data.map(mapPost);S.comments=r[1].data.map(mapComment);S.likes=r[2].data.map(function(l){return{t:l.target_id,u:l.user_id}});S.ok=true;timedOut=false;refresh()}).catch(function(){timedOut=true;refresh()})}
 function connect(){if(!sb){render();return}loadPopups();
@@ -335,7 +335,7 @@ sb.rpc("public_popups").then(function(r){if(r.error||!Array.isArray(r.data))retu
 POP=r.data.filter(function(p){return p&&POPOK.test(p.image_path)&&Array.isArray(p.tabs)}).map(function(p){return{id:p.id,url:sb.storage.from("popups").getPublicUrl(p.image_path).data.publicUrl,w:+p.img_w||0,h:+p.img_h||0,alt:p.alt||"",link:/^https?:\/\/\S+$/i.test(p.link_url||"")?p.link_url:"",tabs:p.tabs,lang:p.lang||"all"}});
 popLoaded=true;popCheck()},function(){})}
 function popCheck(){
-if(popEl&&popEl.getAttribute("data-v")!==view)popClose();
+if(popEl&&(popEl.getAttribute("data-v")!==view||open!==null))popClose();
 if(!popLoaded||popEl||open!==null)return;
 var key=view+"|"+lang;if(popKey===key)return;popKey=key;
 var l=popList();if(l.length)popOpen(l)}
