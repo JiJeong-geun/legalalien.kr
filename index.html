@@ -33,9 +33,16 @@ h1,h2,h3{line-height:1.25;margin:0}button,input,select,textarea{font:inherit;col
 .dnav button[aria-current=true]{background:var(--soft);color:var(--brand)}
 .sp{flex:1}
 .acct{background:none;border:0;padding:0;cursor:pointer;border-radius:50%;display:flex}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.lang button{white-space:nowrap;background:none;border:0;padding:6px 12px;min-height:36px;cursor:pointer;color:var(--muted);font-weight:700;font-size:13px}
-.lang button[aria-pressed=true]{background:var(--brand);color:var(--on-brand)}
+.lang{position:relative}
+#lbtn{display:inline-grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--muted);cursor:pointer;padding:0}
+#lbtn[aria-expanded=true]{background:var(--soft);color:var(--brand);border-color:var(--brand)}
+#lbtn svg{width:22px;height:22px}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:150px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 8px 24px rgba(30,20,70,.16)}
+.lmenu[hidden]{display:none}
+.lmenu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;text-align:left;white-space:nowrap}
+.lmenu button:hover,.lmenu button:focus-visible{background:var(--soft)}
+.lmenu button[aria-checked=true]{color:var(--brand)}
+.lmenu button[aria-checked=true]::after{content:"✓";font-weight:800}
 #hw{display:none}
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
 .bnav button{flex:1;background:none;border:0;padding:8px 2px 6px;min-height:58px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--muted);cursor:pointer;font-weight:600}
@@ -48,7 +55,7 @@ h1,h2,h3{line-height:1.25;margin:0}button,input,select,textarea{font:inherit;col
 <header class="top"><div class="top-in">
   <button class="logo" id="logo" aria-label="Legal Alien home"><svg viewBox="0 0 32 32" fill="none"><path d="M10 8L7 3M22 8l3-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="7" cy="3" r="1.6" fill="currentColor"/><circle cx="25" cy="3" r="1.6" fill="currentColor"/><path d="M16 7c7 0 11 4 11 10 0 6-4.5 10-11 10S5 23 5 17C5 11 9 7 16 7z" fill="currentColor"/><ellipse cx="11.5" cy="16.5" rx="2.6" ry="3.4" fill="#fff" transform="rotate(-18 11.5 16.5)"/><ellipse cx="20.5" cy="16.5" rx="2.6" ry="3.4" fill="#fff" transform="rotate(18 20.5 16.5)"/><path d="M13 22c2 1.4 4 1.4 6 0" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><span>Legal Alien<sup class="kr">KR</sup></span></button>
   <nav class="dnav" id="dnav"></nav><div class="sp"></div><span id="hw"></span>
-  <div class="lang" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">EN</button><button id="l-ko" aria-pressed="false">한국어</button></div>
+  <div class="lang"><button id="lbtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lmenu" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 4 5.7 4 9s-1.4 6.3-4 9c-2.6-2.7-4-5.7-4-9s1.4-6.3 4-9z"/></svg></button><div class="lmenu" id="lmenu" role="menu" aria-label="Language" hidden><button id="l-en" type="button" role="menuitemradio" aria-checked="true">English</button><button id="l-ko" type="button" role="menuitemradio" aria-checked="false">한국어</button></div></div>
 </div></header>
 <style>
 main{max-width:720px;margin:0 auto;padding:16px 16px 100px}
@@ -122,7 +129,7 @@ textarea.in{min-height:96px;resize:vertical}.in:focus,.btn:focus-visible,.pill:f
 /* buttons always use regular weight, in every state */
 button,button *,.btn,.btn *,.pill,.fab,.logo,.lnk,.chk{font-weight:400!important}
 /* mobile: text about 20% smaller (never below 12px) and tighter buttons */
-@media (max-width:759px){.pcnt{font-size:12px}.logo{font-size:15.2px}.lang button{font-size:12px}.bnav button{font-size:11.5px}.btn.sm{font-size:12px}.greet h1{font-size:19.2px}.tip b{font-size:12px}.pill{font-size:12px}.smenu button{font-size:12px}.pthumb{font-size:20.8px}.pt{font-size:12.8px}.pmain small{font-size:12px}.h2{font-size:15.2px}.sub{font-size:12px}.chip{font-size:12px}.notice{font-size:12px}.lnk{font-size:12px}details summary::after{font-size:16px}ol.steps li::before{font-size:12px}ol.steps span{font-size:12px}.res span{font-size:12px}.ph b{font-size:12px}.ph small{font-size:12px}.post h3{font-size:13.6px}.post h3+.tx{font-size:12px}.pimg i{font-size:12px}.foot{font-size:12px}.like{font-size:12px}.bub b{font-size:12px}.bub .t{font-size:12px}.to{font-size:12px}.field>span{font-size:12px}.toast{font-size:12px}.who{font-size:12px}body{font-size:13px}h1{font-size:19px!important}.ptitle{font-size:17px!important}b[style*='font-size:18px']{font-size:14.5px!important}.lang button{min-height:30px}.bnav button{min-height:50px;padding:5px 2px 4px}.fab{min-height:42px}.btn{min-height:36px}.btn.sm{min-height:30px}.pill{min-height:30px}.smenu button{min-height:38px}.lnk{min-height:28px}.like{min-height:30px}}
+@media (max-width:759px){.pcnt{font-size:12px}.logo{font-size:15.2px}.bnav button{font-size:11.5px}.btn.sm{font-size:12px}.greet h1{font-size:19.2px}.tip b{font-size:12px}.pill{font-size:12px}.smenu button{font-size:12px}.pthumb{font-size:20.8px}.pt{font-size:12.8px}.pmain small{font-size:12px}.h2{font-size:15.2px}.sub{font-size:12px}.chip{font-size:12px}.notice{font-size:12px}.lnk{font-size:12px}details summary::after{font-size:16px}ol.steps li::before{font-size:12px}ol.steps span{font-size:12px}.res span{font-size:12px}.ph b{font-size:12px}.ph small{font-size:12px}.post h3{font-size:13.6px}.post h3+.tx{font-size:12px}.pimg i{font-size:12px}.foot{font-size:12px}.like{font-size:12px}.bub b{font-size:12px}.bub .t{font-size:12px}.to{font-size:12px}.field>span{font-size:12px}.toast{font-size:12px}.who{font-size:12px}body{font-size:13px}h1{font-size:19px!important}.ptitle{font-size:17px!important}b[style*='font-size:18px']{font-size:14.5px!important}.bnav button{min-height:50px;padding:5px 2px 4px}.fab{min-height:42px}.btn{min-height:36px}.btn.sm{min-height:30px}.pill{min-height:30px}.smenu button{min-height:38px}.lnk{min-height:28px}.like{min-height:30px}}
 /* desktop: mouse users cannot swipe, so show every category by wrapping to more lines */
 @media (min-width:760px){.chips{flex-wrap:wrap;overflow:visible}.dnav button,#hw .btn{white-space:nowrap}.dnav{margin-left:2px;gap:2px}.dnav button{padding:8px 11px}.lang{flex:0 0 auto}.top-in{gap:8px}}
 /* write prompt bar: no outline */

@@ -71,7 +71,7 @@ function svg(n){var s=document.createElementNS("http://www.w3.org/2000/svg","svg
 function h(tag,p){var e=document.createElement(tag);if(p){for(var a in p){var v=p[a];if(v==null||v===false)continue;if(a==="class")e.className=v;else if(a==="text")e.textContent=v;else if(a.slice(0,2)==="on")e.addEventListener(a.slice(2),v);else e.setAttribute(a,v===true?"":v)}}
 for(var i=2;i<arguments.length;i++){var k=arguments[i];(Array.isArray(k)?k:[k]).forEach(function(c){if(c==null||c===false)return;e.append(c.nodeType?c:document.createTextNode(c))})}return e}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-var lang=ls("la_lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");
+var lang=ls("la_lang")==="ko"?"ko":"en";
 var sq="",view="main",open=null,fcat="all",sort="new",user=null,uid=null,timedOut=false,pending=false;
 var S={posts:[],comments:[],likes:[],ok:false};
 var sortOpen=false,PR={},ensuring=false,SHOW_PHOTO_VIEW=false,VM=SHOW_PHOTO_VIEW?["card","title","photo"]:["card","title"],vm=VM.indexOf(ls("la_vm"))>-1?ls("la_vm"):"card"; /* set SHOW_PHOTO_VIEW to true to bring back the "photos + titles" view */
@@ -104,7 +104,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLayer()
 var VIEWS=["main","home","help","me"],ALIAS={qa:"home",support:"help",safety:"help",guide:"help"};
 function go(v){sq="";sortOpen=false;view=v;open=null;scrollTo(0,0);try{history.replaceState(null,"","#"+v)}catch(e){}render()}
 function writeBtn(cls){return h("button",{class:cls,type:"button",onclick:function(){needLogin()&&composer()}},"✏️ "+t().write)}
-function chrome(){document.documentElement.lang=lang;document.getElementById("l-en").setAttribute("aria-pressed",String(lang==="en"));document.getElementById("l-ko").setAttribute("aria-pressed",String(lang==="ko"));
+function chrome(){document.documentElement.lang=lang;document.getElementById("l-en").setAttribute("aria-checked",String(lang==="en"));document.getElementById("l-ko").setAttribute("aria-checked",String(lang==="ko"));document.getElementById("lbtn").setAttribute("aria-label",lang==="ko"?"언어":"Language");
 var d=document.getElementById("dnav"),b=document.getElementById("bnav"),w=document.getElementById("hw"),f=document.getElementById("fab");d.textContent="";b.textContent="";w.textContent="";f.textContent="";
 NAV.forEach(function(n){var v=n[0];d.append(h("button",{type:"button","aria-current":String(view===v),onclick:function(){go(v)}},t().nav[v]));b.append(h("button",{type:"button","aria-current":String(view===v),onclick:function(){go(v)}},svg(n[1]),t().nav[v]))});
 w.append(writeBtn("btn sm"));if((view==="home"||view==="main")&&!open)f.append(writeBtn("fab"));fitFab();
@@ -113,8 +113,13 @@ document.getElementById("logo").onclick=function(){go("main")}
 function fitFab(){var n=document.getElementById("bnav");if(n&&n.offsetHeight)document.documentElement.style.setProperty("--bn",n.offsetHeight+"px")}
 window.addEventListener("resize",fitFab);window.addEventListener("load",fitFab);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitFab);;
 function setLang(l){lang=l;ls("la_lang",l);render()}
-document.getElementById("l-en").onclick=function(){setLang("en")};
-document.getElementById("l-ko").onclick=function(){setLang("ko")};
+(function(){var btn=document.getElementById("lbtn"),menu=document.getElementById("lmenu");
+function shut(){menu.hidden=true;btn.setAttribute("aria-expanded","false")}
+btn.onclick=function(e){e.stopPropagation();var o=menu.hidden;menu.hidden=!o;btn.setAttribute("aria-expanded",String(o));if(o){var c=menu.querySelector("[aria-checked=true]");if(c)c.focus()}};
+document.getElementById("l-en").onclick=function(){setLang("en");shut();btn.focus()};
+document.getElementById("l-ko").onclick=function(){setLang("ko");shut();btn.focus()};
+document.addEventListener("click",function(e){if(!menu.hidden&&!menu.contains(e.target))shut()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!menu.hidden){shut();btn.focus()}})})();
 /* ---------- auth ---------- */
 function loginModal(){var q=t(),em=h("input",{class:"in",type:"email",autocomplete:"email",inputmode:"email",placeholder:"you@example.com"}),msg=h("p",{class:"sub"}),go1=h("button",{class:"btn",type:"button"},q.sendLink);
 go1.onclick=function(){var v=em.value.trim();if(!/^\S+@\S+\.\S+$/.test(v)){msg.textContent=q.loginErr;return}go1.disabled=true;
