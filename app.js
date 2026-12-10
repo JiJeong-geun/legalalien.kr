@@ -313,7 +313,7 @@ return h("div",{class:"card",role:"group","aria-label":q.delTitle,style:"margin-
 function vMe(){var q=t();
 if(!sb||!uid)return h("div",{class:"stack"},meHead(q),h("div",{class:"card empty"},h("p",{text:q.meLogin}),h("button",{class:"btn",type:"button",onclick:function(){needLogin()}},q.login)));
 var pr=PR[uid],nick=pr?pr.nick:"",ni=h("input",{class:"in",maxlength:"24","aria-label":q.nickLabel}),fi=h("input",{type:"file",accept:"image/*",style:"display:none"}),save=h("button",{class:"btn sm",type:"button"},q.nickSave);
-var nu=nickUntil(),locked=nu>Date.now();ni.value=nick;if(locked){ni.disabled=true;save.disabled=true}fi.onchange=function(){var f=fi.files[0];fi.value="";if(f)changeAvatar(f)};save.onclick=function(){saveNick(ni.value.trim(),save)};
+var nu=nickUntil(),locked=nu>Date.now();ni.value=nick;function syncNick(){save.disabled=locked||ni.value.trim()===nick}if(locked)ni.disabled=true;ni.oninput=syncNick;syncNick();fi.onchange=function(){var f=fi.files[0];fi.value="";if(f)changeAvatar(f)};save.onclick=function(){saveNick(ni.value.trim(),save)};
 var mine=S.posts.filter(function(p){return p.uid===uid}).sort(function(a,b){return b.ts-a.ts});
 return h("div",{class:"stack"},meHead(q),
 h("div",{class:"card"},
@@ -321,7 +321,7 @@ h("div",{class:"row",style:"gap:16px;flex-wrap:nowrap"},h("button",{class:"avedi
 h("div",{class:"row",style:"margin-top:8px"},fi,pr&&pr.avatar_path?h("button",{class:"lnk",type:"button",onclick:resetAvatar},q.defaultPhoto):null),
 h("label",{class:"field"},h("span",{text:q.nickLabel}),ni),
 h("p",{class:"sub",style:"margin:6px 0 0",text:locked?q.nickLock(nickDate(nu)):q.nickRule}),
-h("div",{class:"row",style:"margin-top:8px"},save,h("button",{class:"btn ghost sm",type:"button",disabled:locked,onclick:function(){ni.value=randomNick()}},q.nickRandom)),mktRow(q)),
+h("div",{class:"row",style:"margin-top:8px"},save,h("button",{class:"btn ghost sm",type:"button",disabled:locked,onclick:function(){ni.value=randomNick();syncNick()}},q.nickRandom)),mktRow(q)),
 h("h2",{class:"h2",text:q.myPosts+" ("+mine.length+")"}),
 mine.length?mine.map(postCard):h("div",{class:"card empty"},h("p",{text:q.noMine}),h("button",{class:"btn sm",type:"button",onclick:function(){composer()}},"✏️ "+q.write)),
 h("div",{class:"row",style:"justify-content:space-between;margin-top:8px"},h("button",{class:"lnk",type:"button","aria-expanded":delOpen?"true":"false",onclick:function(){delOpen=!delOpen;render()}},q.delBtn),h("button",{class:"btn ghost sm",type:"button",onclick:function(){sb.auth.signOut()}},q.logout)),delOpen?delPanel(q):null)}
