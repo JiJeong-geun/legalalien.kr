@@ -37,7 +37,7 @@ html[data-l=ko] [lang=en],html[data-l=en] [lang=ko]{display:none}
 <tr><td>회원가입·로그인 (필수)</td><td>이메일 주소</td><td>로그인 링크(매직 링크) 요청 시 직접 입력</td></tr>
 <tr><td>프로필 (필수·선택)</td><td>닉네임, 프로필 이모지·색상 (필수 · 처음에는 무작위 닉네임이 부여됩니다), 프로필 사진 (선택)</td><td>가입 후 자동 생성 또는 직접 입력·업로드</td></tr>
 <tr><td>마케팅 수신 동의 (선택)</td><td>동의 여부, 동의·철회 일시 (이메일 주소는 위 항목을 이용)</td><td>가입 시 체크하거나 마이페이지에서 직접 변경</td></tr>
-<tr><td>이용자가 올리는 콘텐츠</td><td>게시글, 댓글, 대댓글, 좋아요, 첨부 사진</td><td>서비스 이용 중 직접 작성·업로드</td></tr>
+<tr><td>이용자가 올리는 콘텐츠</td><td>게시글, 댓글, 대댓글, 좋아요, 첨부 사진, 게시글에 넣은 링크의 미리보기 정보(제목·설명·대표 이미지)</td><td>서비스 이용 중 직접 작성·업로드. 링크 미리보기는 서버가 링크된 웹페이지에서 자동으로 가져오며, 이때 이용자의 IP 등 접속정보는 해당 사이트에 전달되지 않습니다</td></tr>
 <tr><td>문제 제보 (선택)</td><td>제보 유형, 장소, 상세 내용, 사용 언어</td><td>"문제 제보하기" 양식에 직접 입력</td></tr>
 <tr><td>닉네임 변경 이력</td><td>변경 전·후 닉네임, 변경 일시</td><td>닉네임을 바꿀 때 서버가 자동 기록 (부정 이용·사칭 대응과 분쟁 확인용으로 운영자만 열람)</td></tr>
 <tr><td>부정 이용 제재 기록 (해당 시)</td><td>이메일 주소의 단방향 암호화 값(해시), 제재 사유, 제재 일시</td><td>사기·스팸 등으로 제재받은 회원이 탈퇴할 때 운영자가 자동 생성 (이메일 주소 원문은 남기지 않습니다)</td></tr>
@@ -55,7 +55,7 @@ html[data-l=ko] [lang=en],html[data-l=en] [lang=ko]{display:none}
 
 <h2>3. 보유 및 이용 기간</h2>
 <ul><li>회원 정보(이메일·닉네임·프로필): 회원 탈퇴 또는 삭제 요청 시까지. 요청을 받으면 지체 없이 파기합니다.</li>
-<li>게시글·댓글·사진: 이용자가 삭제할 때까지. 회원 탈퇴 시 작성한 게시글·댓글·좋아요·사진은 함께 삭제되며, 내 글에 다른 이용자가 남긴 댓글도 함께 삭제됩니다.</li>
+<li>게시글·댓글·사진·링크 미리보기: 이용자가 삭제할 때까지. 회원 탈퇴 시 작성한 게시글·댓글·좋아요·사진·링크 미리보기 이미지는 함께 삭제되며, 내 글에 다른 이용자가 남긴 댓글도 함께 삭제됩니다.</li>
 <li>문제 제보: 처리 완료 후 6개월간 보관한 뒤 파기합니다.</li>
 <li>닉네임 변경 이력: 회원 탈퇴 시 함께 삭제합니다.</li>
 <li>마케팅 수신 동의 정보: 동의를 철회하거나 탈퇴할 때까지. 철회 후에는 마케팅 정보를 보내지 않습니다.</li>
@@ -69,7 +69,7 @@ html[data-l=ko] [lang=en],html[data-l=en] [lang=ko]{display:none}
 <h2>5. 개인정보 처리 위탁 및 국외 이전</h2>
 <p>서비스는 아래 외부 서비스를 이용해 운영되며, 이에 따라 개인정보가 국외로 이전되거나 처리될 수 있습니다. 이전을 거부하실 수 있지만, 거부하면 로그인 등 서비스 이용이 어렵습니다.</p>
 <div class="tw wide"><table><tr><th>이전받는 자(국가)</th><th>이전 항목</th><th>이용 목적</th><th>이전 시기·방법</th><th>보유·이용 기간</th><th>이전받는 자의 연락처</th></tr>
-<tr><td>Supabase Inc. (미국 등 서비스 서버 소재국)</td><td>이메일, 닉네임, 프로필, 게시글·댓글·좋아요, 첨부 사진, 접속 정보</td><td>회원 인증, 데이터베이스·파일 저장</td><td>서비스 이용 시 암호화된 네트워크(HTTPS)로 수시 전송</td><td>회원 탈퇴 또는 삭제 요청 시까지 (부정 이용 제재 기록은 탈퇴 후 6개월)</td><td>privacy@supabase.io<br>(supabase.com/privacy)</td></tr>
+<tr><td>Supabase Inc. (미국 등 서비스 서버 소재국)</td><td>이메일, 닉네임, 프로필, 게시글·댓글·좋아요, 첨부 사진, 링크 미리보기 이미지, 접속 정보</td><td>회원 인증, 데이터베이스·파일 저장</td><td>서비스 이용 시 암호화된 네트워크(HTTPS)로 수시 전송</td><td>회원 탈퇴 또는 삭제 요청 시까지 (부정 이용 제재 기록은 탈퇴 후 6개월)</td><td>privacy@supabase.io<br>(supabase.com/privacy)</td></tr>
 <tr><td>Brevo (Sendinblue SAS, 프랑스)</td><td>이메일 주소</td><td>로그인 링크 이메일 발송, 뉴스레터 등 마케팅 메일 발송(동의한 경우)</td><td>로그인 요청 시 수시 전송</td><td>발송 완료 후 Brevo의 정책에 따른 발송 기록 보관 기간</td><td>dpo@brevo.com</td></tr>
 <tr><td>GitHub, Inc. (미국)</td><td>접속 정보(IP 주소, 브라우저 정보)</td><td>웹사이트 호스팅(GitHub Pages)</td><td>웹사이트 접속 시 자동 처리</td><td>GitHub의 정책에 따름</td><td>GitHub 개인정보 보호 문의<br>(support.github.com, docs.github.com)</td></tr>
 </table></div>
@@ -116,7 +116,7 @@ html[data-l=ko] [lang=en],html[data-l=en] [lang=ko]{display:none}
 <tr><td>Sign-up / login (required)</td><td>Email address</td><td>Entered by you when you request a login link (magic link)</td></tr>
 <tr><td>Profile (required / optional)</td><td>Nickname, profile emoji and color (required; a random nickname is assigned at first), profile photo (optional)</td><td>Created automatically after sign-up, or entered/uploaded by you</td></tr>
 <tr><td>Marketing consent (optional)</td><td>Whether you agreed, and when you agreed or withdrew (your email address from above is used)</td><td>Checked at sign-up, or changed by you on the My page tab</td></tr>
-<tr><td>Content you post</td><td>Posts, comments, replies, likes, attached photos</td><td>Written or uploaded by you while using the Service</td></tr>
+<tr><td>Content you post</td><td>Posts, comments, replies, likes, attached photos, link previews (title, description, share image) of links you put in a post</td><td>Written or uploaded by you while using the Service. Link previews are fetched automatically by our server from the linked web page; your IP address and other access information are not passed on to that site</td></tr>
 <tr><td>Problem reports (optional)</td><td>Report type, place, details, language used</td><td>Entered by you in the "Report a problem" form</td></tr>
 <tr><td>Nickname change history</td><td>Nickname before and after, date and time of the change</td><td>Recorded automatically by the server when you change your nickname (only the Operator can see it, to deal with abuse, impersonation and disputes)</td></tr>
 <tr><td>Abuse sanction record (if applicable)</td><td>A one-way encrypted value (hash) of your email address, the reason for the sanction, and the date</td><td>Created automatically by the Operator when a member who was sanctioned for fraud, spam, etc. leaves the Service (the email address itself is not kept)</td></tr>
@@ -134,7 +134,7 @@ html[data-l=ko] [lang=en],html[data-l=en] [lang=ko]{display:none}
 
 <h2>3. Retention period</h2>
 <ul><li>Member information (email, nickname, profile): until you leave the Service or ask us to delete it. We destroy it without delay after a request.</li>
-<li>Posts, comments, photos: until you delete them. When you leave the Service, the posts, comments, likes and photos you added are deleted too, including other members' comments on your posts.</li>
+<li>Posts, comments, photos, link previews: until you delete them. When you leave the Service, the posts, comments, likes, photos and link preview images you added are deleted too, including other members' comments on your posts.</li>
 <li>Problem reports: kept for 6 months after handling, then destroyed.</li>
 <li>Nickname change history: deleted when you leave the Service.</li>
 <li>Marketing consent information: until you withdraw consent or leave the Service. After you withdraw, we stop sending marketing information.</li>
@@ -148,7 +148,7 @@ html[data-l=ko] [lang=en],html[data-l=en] [lang=ko]{display:none}
 <h2>5. Processing by service providers and transfer abroad</h2>
 <p>The Service runs on the external services below, so your information may be transferred to or processed in other countries. You may refuse the transfer, but you will then be unable to use the Service, including logging in.</p>
 <div class="tw wide"><table><tr><th>Recipient (country)</th><th>Items</th><th>Purpose</th><th>When / how</th><th>Retention</th><th>Recipient's contact</th></tr>
-<tr><td>Supabase Inc. (United States or the country where the Service's servers are located)</td><td>Email, nickname, profile, posts, comments, likes, attached photos, access information</td><td>Member authentication, database and file storage</td><td>Sent over an encrypted network (HTTPS) whenever you use the Service</td><td>Until you leave or ask for deletion (abuse sanction records: 6 months after leaving)</td><td>privacy@supabase.io<br>(supabase.com/privacy)</td></tr>
+<tr><td>Supabase Inc. (United States or the country where the Service's servers are located)</td><td>Email, nickname, profile, posts, comments, likes, attached photos, link preview images, access information</td><td>Member authentication, database and file storage</td><td>Sent over an encrypted network (HTTPS) whenever you use the Service</td><td>Until you leave or ask for deletion (abuse sanction records: 6 months after leaving)</td><td>privacy@supabase.io<br>(supabase.com/privacy)</td></tr>
 <tr><td>Brevo (Sendinblue SAS, France)</td><td>Email address</td><td>Sending login-link emails and marketing emails such as newsletters (if you agreed)</td><td>Sent whenever you request a login link</td><td>Sending logs are kept for the period set by Brevo's policy</td><td>dpo@brevo.com</td></tr>
 <tr><td>GitHub, Inc. (United States)</td><td>Access information (IP address, browser information)</td><td>Website hosting (GitHub Pages)</td><td>Processed automatically when you visit the website</td><td>According to GitHub's policy</td><td>GitHub privacy inquiries<br>(support.github.com, docs.github.com)</td></tr>
 </table></div>

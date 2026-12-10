@@ -2,14 +2,14 @@
 "use strict";
 var CFG=window.LA_CONFIG||{},sb=null;
 try{if(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&window.supabase)sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY)}catch(e){sb=null}
-var BUCKET="post-photos";
-var CATS=["talk","life","visa","work","market"],LEGACY={ask:"talk",meet:"talk",other:"talk",housing:"life",study:"visa"};
+var BUCKET="post-photos",LPB="link-previews";
+var CATS=["talk","visa","life","exchange","work","market"],LEGACY={ask:"talk",meet:"talk",other:"talk",housing:"life",study:"visa"};
 var T={
 en:{nav:{main:"Home",home:"Community",guide:"Tips",help:"Help",me:"My page"},
 heroT:"Hey there 👋",heroS:"Legal Alien is a hangout for foreigners living in Korea. Chat, ask, and swap tips.",
 prompt:"What's on your mind?",write:"Write",
 tips:[["💸","Min. wage 2026","₩10,320 / hr"],["🆕","From 1 Jan 2027","₩10,700 / hr"],["📝","Part-time work","Get permission first"],["🚨","Police","Call 112","112"],["🚑","Fire & ambulance","Call 119","119"]],
-cat:{all:"All",talk:"💬 Free talk",life:"🍜 Food spots",visa:"🛂 Visa & admin",work:"💼 Jobs & hiring",market:"🛒 Market & giveaways"},
+cat:{all:"All",talk:"💬 Free talk",exchange:"🌏 Language exchange",life:"🍜 Food spots",visa:"🛂 Visa & admin",work:"💼 Jobs & hiring",market:"🛒 Market & giveaways"},
 sortNew:"Latest",searchPh:"Search posts",clearQ:"Clear search",noRes:"No posts found. Try other words.",resN:" results",sortTop:"Hot",noQ:"It's quiet here… say hi and start the conversation! 👋",
 fT:"🧭 Survival tips for foreigners",fS:"Basics for anyone living in Korea, whatever your visa. Rules change, so double-check with Hi Korea and 1345. Last reviewed December 2026.",sT:"🎓 Survival tips for international students",sS:"Extra tips for students on D-2 and D-4 visas. Rules differ by school, so double-check with your school international office. Last reviewed December 2026.",
 f1:"📋 First things to do",f4:"📞 Emergency and helpline numbers",
@@ -27,7 +27,7 @@ safeT:"📢 Report a problem",safeS:"Met a broker, unpaid wages or an unsafe wor
 rType:"What happened?",rTypes:["Broker or fake job offer","Unpaid or low wages","Unsafe or abusive workplace","Other"],rPlace:"Company or place (optional)",rText:"Details",rSend:"Send report",rDone:"Thank you. Your report was sent privately.",
 legal:"We can't give legal advice or act as an official authority. In an emergency call 112 (police) or 119. For wage problems call 1350.",
 newQ:"Write a post",warnQ:"Be kind to each other. Don't share passport or ARC numbers, and never pay anyone to get you a job. Posts come from other members and are not legal advice.",
-nick:"Nickname (optional)",nickPh:"Anonymous alien",topic:"Topic",title:"Title",body:"Say something…",photos:"Add photos (up to 3)",post:"Post",cancel:"Cancel",
+nick:"Nickname (optional)",nickPh:"Anonymous alien",topic:"Topic",title:"Title",body:"Say something…",photos:"Add photos (up to 3)",lpLoad:"Loading link preview…",lpRemove:"Remove link preview",post:"Post",cancel:"Cancel",
 comments:"Comments",cwrite:"Add a comment…",send:"Send",reply:"Reply",replyTo:"Reply to",del:"Delete",back:"Back",anon:"Anonymous alien",deleted:"This comment was deleted",
 justNow:"just now",ago:function(n,u){return n+({m:"m",h:"h",d:"d"})[u]+" ago"},
 loading:"Loading…",fail:"Could not load the community right now.",notConf:"The community isn't connected yet. The tips still work.",
@@ -38,7 +38,7 @@ ko:{nav:{main:"홈",home:"커뮤니티",guide:"꿀팁",help:"도움",me:"마이"
 heroT:"안녕하세요! 👋",heroS:"Legal Alien은 한국에서 생활하는 외국인들의 수다방이에요. 편하게 이야기하고, 묻고, 꿀팁을 나눠요.",
 prompt:"요즘 어떤 생각 하고 있나요?",write:"글쓰기",
 tips:[["💸","2026 최저시급","10,320원 / 시간"],["🆕","2027.1.1부터","10,700원 / 시간"],["📝","아르바이트","허가가 먼저예요"],["🚨","경찰","112","112"],["🚑","소방·구급","119","119"]],
-cat:{all:"전체",talk:"💬 자유수다",life:"🍜 맛집",visa:"🛂 비자·행정",work:"💼 취업·채용",market:"🛒 중고·나눔"},
+cat:{all:"전체",talk:"💬 자유수다",exchange:"🌏 언어교환",life:"🍜 맛집",visa:"🛂 비자·행정",work:"💼 취업·채용",market:"🛒 중고·나눔"},
 sortNew:"최신",searchPh:"글 검색",clearQ:"검색어 지우기",noRes:"검색 결과가 없어요. 다른 단어로 찾아보세요.",resN:"개의 결과",sortTop:"인기",noQ:"아직 조용하네요… 먼저 인사하고 대화를 시작해 보세요! 👋",
 fT:"🧭 외국인 생존 꿀팁",fS:"비자 종류와 상관없이 한국에서 생활하는 모든 분을 위한 기본 정보예요. 규정은 바뀌니 Hi Korea와 1345에서 꼭 다시 확인하세요. 2026년 12월 기준입니다.",sT:"🎓 유학생 생존 꿀팁",sS:"D-2·D-4 유학생을 위한 추가 정보예요. 학교마다 다르니 우리 학교 국제처에 꼭 다시 확인하세요. 2026년 12월 기준입니다.",
 f1:"📋 먼저 해야 할 일",f4:"📞 긴급·상담 전화번호",
@@ -56,7 +56,7 @@ safeT:"📢 문제 제보하기",safeS:"브로커, 임금 체불, 위험한 일�
 rType:"어떤 일이었나요?",rTypes:["브로커 또는 허위 일자리","임금 체불·최저임금 미만","위험하거나 부당한 일터","기타"],rPlace:"업체 또는 장소 (선택)",rText:"자세한 내용",rSend:"제보하기",rDone:"감사합니다. 제보가 비공개로 전달되었습니다.",
 legal:"법률 자문이나 공식 기관의 역할은 할 수 없어요. 긴급할 때는 112(경찰), 119로, 임금 문제는 1350으로 연락하세요.",
 newQ:"글쓰기",warnQ:"서로 따뜻하게 대해 주세요. 여권·외국인등록증 번호는 공유하지 말고, 일자리를 구해준다며 돈을 요구하는 사람에게 돈을 주지 마세요. 글은 다른 이용자가 남긴 것이며 법률 자문이 아닙니다.",
-nick:"닉네임 (선택)",nickPh:"익명의 외계인",topic:"주제",title:"제목",body:"하고 싶은 말을 적어보세요…",photos:"사진 추가 (최대 3장)",post:"등록",cancel:"취소",
+nick:"닉네임 (선택)",nickPh:"익명의 외계인",topic:"주제",title:"제목",body:"하고 싶은 말을 적어보세요…",photos:"사진 추가 (최대 3장)",lpLoad:"링크 미리보기를 불러오는 중…",lpRemove:"링크 미리보기 제거",post:"등록",cancel:"취소",
 comments:"댓글",cwrite:"댓글을 남겨보세요…",send:"등록",reply:"답글",replyTo:"답글 대상",del:"삭제",back:"뒤로",anon:"익명의 외계인",deleted:"삭제된 댓글입니다",
 justNow:"방금",ago:function(n,u){return n+({m:"분",h:"시간",d:"일"})[u]+" 전"},
 loading:"불러오는 중…",fail:"지금은 커뮤니티를 불러올 수 없어요.",notConf:"커뮤니티가 아직 연결되지 않았어요. 꿀팁은 계속 볼 수 있어요.",
@@ -96,9 +96,18 @@ else{(LK[id]=LK[id]||{})[uid]=1;S.likes.push({t:id,u:uid});sb.from("likes").inse
 function likeBtn(id){return h("button",{class:"like",type:"button","aria-pressed":String(liked(id)),"aria-label":"Like",onclick:function(e){e.stopPropagation();toggleLike(id)}},svg("heart"),String(likeN(id)))}
 function photoUrl(path){return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}
 function photoImg(path,big){var u=photoUrl(path),im=h("img",{alt:"",loading:"lazy",src:u});if(big)im.addEventListener("click",function(){lightbox(u)});return im}
+var LPIMG=/^[0-9a-f-]{36}\/[0-9a-f-]{36}\.(jpg|png|webp|gif)$/;
+function cleanLP(x){if(!x||typeof x!=="object"||typeof x.url!=="string"||x.url.length>500||!/^https?:\/\/[^\s]{4,}$/i.test(x.url))return null;
+function tx(v,n){return typeof v==="string"?v.slice(0,n):""}return{url:x.url,title:tx(x.title,120),desc:tx(x.desc,200),site:tx(x.site,60),img:typeof x.img==="string"&&LPIMG.test(x.img)?x.img:null}}
+function lpImgUrl(path){return sb.storage.from(LPB).getPublicUrl(path).data.publicUrl}
+function findUrl(text){var m=String(text||"").match(/https?:\/\/[^\s<>"'`]+/i);if(!m)return null;var u=m[0].replace(/[.,;:!?)\]}>]+$/,"");return u.length>=8&&u.length<=500?u:null}
+function lpCard(lp,full,plain){if(!lp)return null;var host="";try{host=new URL(lp.url).hostname.replace(/^www\./,"")}catch(e){}
+var kids=[lp.img?h("img",{alt:"",loading:"lazy",src:lpImgUrl(lp.img)}):null,h("div",{class:"lpt"},lp.title?h("b",{text:lp.title}):null,full&&lp.desc?h("span",{text:lp.desc}):null,h("small",{text:lp.site||host}))];
+if(plain)return h("div",{class:"lp"},kids);
+return h("a",{class:"lp",href:lp.url,target:"_blank",rel:"noopener noreferrer nofollow ugc",onclick:function(e){e.stopPropagation()},onkeydown:function(e){e.stopPropagation()}},kids)}
 function lightbox(src){var o=h("div",{class:"ov lb",onclick:function(){o.remove()}},h("img",{src:src,alt:""}));layer(o)}
 function layer(n){document.getElementById("layer").append(n)}
-function closeLayer(){document.getElementById("layer").textContent=""}
+function closeLayer(){var L=document.getElementById("layer"),sh=L.querySelector(".sheet");if(sh&&sh._discard)try{sh._discard()}catch(e){}L.textContent=""}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLayer()});
 /* ---------- chrome ---------- */
 var VIEWS=["main","home","help","me"],ALIAS={qa:"home",support:"help",safety:"help",guide:"help"};
@@ -182,7 +191,7 @@ function openPost(p){if(view!=="main")view="home";listY=scrollY;open=p.id;draft=
 function closePost(){if(history.state&&history.state.post){history.back();return}open=null;render();scrollTo(0,listY)}
 function postCard(p){var q=t(),n=p.photos?p.photos.length:0,c=h("article",{class:"card post",tabindex:"0",role:"button",onclick:function(){openPost(p)},onkeydown:function(e){if(e.key==="Enter")openPost(p)}});
 [h("div",{class:"ph"},avatarU(p.uid,p.nick,38),h("div",{class:"nm"},h("b",{text:nameOf(p.uid,p.nick)}),h("small",{text:ago(p.ts)})),h("span",{class:"chip",text:q.cat[p.cat]||q.cat.talk})),
-p.title?h("h3",{text:p.title}):null,h("p",{class:"tx",text:p.body}),
+p.title?h("h3",{text:p.title}):null,h("p",{class:"tx",text:p.body}),lpCard(p.lp,false),
 n?h("div",{class:"pimg"},photoImg(p.photos[0]),n>1?h("i",{text:"+"+(n-1)}):null):null,
 h("div",{class:"foot"},likeBtn(p.id),h("span",{class:"ic"},svg("qa"),String(CC[p.id]||0)))].forEach(function(x){if(x)c.append(x)});return c}
 function findPost(){return S.posts.filter(function(p){return p.id===open})[0]}
@@ -193,7 +202,7 @@ cin.value=draft.c;cin.addEventListener("input",function(){draft.c=cin.value});
 send.onclick=function(){addComment(p.id,null,draft.c,null,function(){draft.c=""})};
 return h("div",{class:"stack"},h("button",{class:"lnk",type:"button",onclick:closePost},"← "+q.back),
 h("article",{class:"card"},h("div",{class:"ph"},avatarU(p.uid,p.nick,42),h("div",{class:"nm"},h("b",{text:nameOf(p.uid,p.nick)}),h("small",{text:ago(p.ts)})),h("span",{class:"chip",text:q.cat[p.cat]||q.cat.talk})),
-p.title?h("h1",{class:"ptitle",style:"font-size:21px;margin:12px 0 6px",text:p.title}):null,h("div",{class:"body",style:p.title?"":"margin-top:12px",text:p.body}),
+p.title?h("h1",{class:"ptitle",style:"font-size:21px;margin:12px 0 6px",text:p.title}):null,h("div",{class:"body",style:p.title?"":"margin-top:12px",text:p.body}),lpCard(p.lp,true),
 p.photos&&p.photos.length?h("div",{class:"photos"},p.photos.map(function(id){return photoImg(id,true)})):null,
 h("div",{class:"foot"},likeBtn(p.id),h("span",{class:"ic"},svg("qa"),String(CC[p.id]||0)),h("span",{style:"flex:1"}),mine?h("button",{class:"lnk del",type:"button",onclick:function(){delPost(p)}},q.del):null)),
 h("div",{class:"card"},h("h2",{class:"h2",text:q.comments}),h("div",{class:"cin",style:"margin-top:10px"},avatarU(uid,"",36),cin,send),h("div",{id:"thread"},thread(p.id))))}
@@ -212,7 +221,7 @@ S.comments.push({id:id,postId:pid,parentId:parent||null,body:body,nick:nick,uid:
 sb.from("comments").insert({id:id,post_id:pid,parent_id:parent||null,body:body,nick:nick,to_nick:to||"",to_uid:toUid||null}).then(function(r){if(r.error){toast(t().saveFail);loadAll()}})}
 function delComment(c){if(!confirm(t().confirmDel))return;c.deleted=true;c.body="";refresh(true);sb.from("comments").update({deleted:true,body:""}).eq("id",c.id).then(function(){})}
 function delPost(p){if(!confirm(t().confirmDel))return;S.posts=S.posts.filter(function(x){return x.id!==p.id});closePost();
-sb.from("posts").delete().eq("id",p.id).then(function(r){if(r.error){toast(t().saveFail);loadAll()}else if(p.photos&&p.photos.length)sb.storage.from(BUCKET).remove(p.photos)})}
+sb.from("posts").delete().eq("id",p.id).then(function(r){if(r.error){toast(t().saveFail);loadAll()}else{if(p.photos&&p.photos.length)sb.storage.from(BUCKET).remove(p.photos);if(p.lp&&p.lp.img)sb.storage.from(LPB).remove([p.lp.img])}})}
 function vGuide(){var q=t(),chk={};try{chk=JSON.parse(ls("la_chk")||"{}")}catch(e){}
 function dots(a){return h("ul",{class:"dots"},a.map(function(x){return h("li",{text:x})}))}
 function stepsOf(a){return h("ol",{class:"steps"},a.map(function(s){return h("li",null,h("b",{text:s[0]}),h("span",{text:s[1]}))}))}
@@ -236,31 +245,43 @@ function uniCard(r){var d=h("details",{class:"card uni"},h("summary",null,h("spa
 function vHelp(){var q=t(),sel=h("select",{class:"in",id:"rt"},q.rTypes.map(function(x,i){return h("option",{value:String(i),text:x})})),pl=h("input",{class:"in",id:"rp",maxlength:"120"}),tx=h("textarea",{class:"in",id:"rx",maxlength:"2000"}),btn=h("button",{class:"btn",type:"button"},q.rSend);
 btn.onclick=function(){if(!needLogin())return;if(tx.value.trim().length<5){toast(q.need);return}btn.disabled=true;
 sb.from("reports").insert({type:q.rTypes[+sel.value]||"",place:pl.value.trim(),details:tx.value.trim(),lang:lang}).then(function(r){if(r.error)toast(q.saveFail);else{tx.value="";pl.value="";toast(q.rDone);repChanged()}btn.disabled=false})};
-return h("div",{class:"stack"},h("div",{class:"tips"},q.tips.map(function(x){var k=[h("b",{text:x[0]+" "+x[1]}),h("span",{text:x[2]})];return x[3]?h("a",{class:"tip",href:"tel:"+x[3],"aria-label":x[1]+", "+x[2]},k):h("div",{class:"tip"},k)})),h("div",null,h("h1",{style:"font-size:24px",text:q.helpT}),h("p",{class:"sub",text:q.helpS})),
+return h("div",{class:"stack"},h("div",{class:"tips"},q.tips.map(function(x){var k=[h("b",{text:x[0]+" "+x[1]}),h("span",{text:x[2]})];return x[3]?h("a",{class:"tip",href:"tel:"+x[3],"aria-label":x[1]+", "+x[2]},k):h("div",{class:"tip"},k)})),h("h1",{style:"font-size:24px",text:q.safeT}),h("p",{class:"sub",text:q.safeS}),
+h("div",{class:"card"},h("label",{class:"field",style:"margin-top:0"},h("span",{text:q.rType}),sel),h("label",{class:"field"},h("span",{text:q.rPlace}),pl),h("label",{class:"field"},h("span",{text:q.rText}),tx),btn),h("div",{class:"notice",text:q.legal}),
+h("div",{class:"hsec"},h("h1",{style:"font-size:24px",text:q.helpT}),h("p",{class:"sub",text:q.helpS})),
 h("div",{class:"stack hgap"},q.res.slice(0,3).map(function(r){var inner=[h("b",{text:r[0]}),h("span",{text:r[1]})];return r[2]?h("a",{class:"card res",href:r[2],target:"_blank",rel:"noopener noreferrer"},inner):h("div",{class:"card res"},inner)})),
 h("div",{class:"phones hgap",role:"list"},q.phones.map(function(p){return h("a",{class:"pn",role:"listitem",href:"tel:"+p[0],"aria-label":p[1]+", "+p[3]+". "+p[4]},h("div",{class:"no"},h("i",{"aria-hidden":"true",text:p[2]}),p[1]),h("b",{text:p[3]}),h("span",{text:p[4]}),h("em",{text:p[5]}))})),
 h("div",{class:"stack hgap"},q.res.slice(3).map(uniCard)),
-vGuide(),h("h1",{class:"hsec",style:"font-size:24px",text:q.safeT}),h("p",{class:"sub",text:q.safeS}),
-h("div",{class:"card"},h("label",{class:"field",style:"margin-top:0"},h("span",{text:q.rType}),sel),h("label",{class:"field"},h("span",{text:q.rPlace}),pl),h("label",{class:"field"},h("span",{text:q.rText}),tx),btn),h("div",{class:"notice",text:q.legal}))}
+vGuide())}
 /* ---------- composer ---------- */
 function shrink(file){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){URL.revokeObjectURL(u);var s=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement("canvas");
 function attempt(n){c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){if(!b)return rej();if(b.size>600000&&n<5){s*=.8;attempt(n+1)}else if(b.size>1500000)rej();else res({blob:b,url:URL.createObjectURL(b)})},"image/jpeg",.8)}attempt(0)};im.onerror=function(){URL.revokeObjectURL(u);rej()};im.src=u})}
 function composer(){var q=t(),imgs=[],cat="talk",
 ti=h("input",{class:"in",maxlength:"120",required:true,"aria-required":"true"}),bo=h("textarea",{class:"in",maxlength:"3000",placeholder:q.body,style:"min-height:140px"}),pv=h("div",{class:"pv"}),
-fi=h("input",{type:"file",accept:"image/*",multiple:true,style:"display:none"}),go2=h("button",{class:"btn",type:"button"},q.post);
+fi=h("input",{type:"file",accept:"image/*",multiple:true,style:"display:none"}),go2=h("button",{class:"btn",type:"button"},q.post),
+lp=null,lpU="",lpTok=0,lpTm=0,lpSkip={},posted=false,lpBox=h("div",{class:"lpbox"});
 var sel=h("select",{class:"in"},CATS.map(function(c){return h("option",{value:c,text:q.cat[c]})}));sel.onchange=function(){cat=sel.value};
+function lpDrop(){if(lp&&lp.img&&sb)sb.storage.from(LPB).remove([lp.img]).catch(function(){})}
+function lpClear(){lpTok++;lpDrop();lp=null;lpU="";lpBox.textContent=""}
+function lpDraw(){lpBox.textContent="";if(!lp)return;lpBox.append(h("div",{class:"lpwrap"},lpCard(lp,true,true),h("button",{type:"button",class:"lpx","aria-label":q.lpRemove,title:q.lpRemove,onclick:function(){lpSkip[lpU]=true;var keep=lpU;lpTok++;lpDrop();lp=null;lpBox.textContent="";lpU=keep}},"×")))}
+function lpCheck(){if(!uid||!sb||!sb.functions)return;var u=findUrl(bo.value);if(!u){if(lpU)lpClear();return}if(u===lpU||lpSkip[u])return;
+lpClear();lpU=u;var tok=++lpTok;lpBox.append(h("div",{class:"lp lpload",role:"status",text:q.lpLoad}));
+sb.functions.invoke("link-preview",{body:{url:u}}).then(function(r){var d=r&&r.data,pv=d&&d.ok?cleanLP(d.preview):null;
+if(tok!==lpTok){if(pv&&pv.img)sb.storage.from(LPB).remove([pv.img]).catch(function(){});return}
+lpBox.textContent="";if(!pv)return;lp=pv;lpDraw()}).catch(function(){if(tok===lpTok)lpBox.textContent=""})}
+bo.addEventListener("input",function(){clearTimeout(lpTm);lpTm=setTimeout(lpCheck,900)});bo.addEventListener("blur",lpCheck);
+function discard(){if(!posted)lpDrop()}
 function drawPv(){pv.textContent="";imgs.forEach(function(d,i){pv.append(h("div",null,h("img",{src:d.url,alt:""}),h("button",{type:"button","aria-label":"Remove",onclick:function(){URL.revokeObjectURL(d.url);imgs.splice(i,1);drawPv()}},"×")))})}
 fi.onchange=function(){var fs=Array.prototype.slice.call(fi.files).slice(0,3-imgs.length);fi.value="";fs.reduce(function(p,f){return p.then(function(){return shrink(f).then(function(d){imgs.push(d);drawPv()},function(){toast(q.bigImg)})})},Promise.resolve())};
 go2.onclick=function(){if(!ti.value.trim()){toast(q.needTitle);ti.focus();return}if(!bo.value.trim()){toast(q.need);bo.focus();return}if(!uid)return;go2.disabled=true;
 var pid=uuid(),paths=[];
 imgs.reduce(function(p,d){return p.then(function(){var path=uid+"/"+uuid()+".jpg";return sb.storage.from(BUCKET).upload(path,d.blob,{contentType:"image/jpeg"}).then(function(r){if(r.error)throw r.error;paths.push(path)})})},Promise.resolve()).then(function(){
-var row={id:pid,title:ti.value.trim().slice(0,120),body:bo.value.trim().slice(0,3000),cat:cat,nick:myNick(),photos:paths};
-return sb.from("posts").insert(row).then(function(r){if(r.error)throw r.error;S.posts.push({id:pid,title:row.title,body:row.body,cat:cat,nick:row.nick,uid:uid,ts:Date.now(),photos:paths})})}).then(function(){imgs.forEach(function(d){URL.revokeObjectURL(d.url)});closeLayer();toast(q.posted);fcat="all";if(view!=="main")view="home";open=null;render()}).catch(function(){if(paths.length)sb.storage.from(BUCKET).remove(paths);go2.disabled=false;toast(q.saveFail)})};
+var row={id:pid,title:ti.value.trim().slice(0,120),body:bo.value.trim().slice(0,3000),cat:cat,nick:myNick(),photos:paths};if(lp&&findUrl(bo.value)===lpU)row.link_preview=lp;
+return sb.from("posts").insert(row).then(function(r){if(r.error)throw r.error;S.posts.push({id:pid,title:row.title,body:row.body,cat:cat,nick:row.nick,uid:uid,ts:Date.now(),photos:paths,lp:row.link_preview||null})})}).then(function(){posted=true;imgs.forEach(function(d){URL.revokeObjectURL(d.url)});closeLayer();toast(q.posted);fcat="all";if(view!=="main")view="home";open=null;render()}).catch(function(){if(paths.length)sb.storage.from(BUCKET).remove(paths);go2.disabled=false;toast(q.saveFail)})};
 var sh=h("div",{class:"sheet",role:"dialog","aria-modal":"true"},h("h2",{class:"h2",text:q.newQ}),h("div",{class:"notice",style:"margin-top:10px",text:q.warnQ}),
-h("label",{class:"field"},h("span",{text:q.topic}),sel),h("label",{class:"field"},h("span",{text:q.title+" *"}),ti),h("label",{class:"field"},h("span",{text:q.body.replace("…","")}),bo),
+h("label",{class:"field"},h("span",{text:q.topic}),sel),h("label",{class:"field"},h("span",{text:q.title+" *"}),ti),h("label",{class:"field"},h("span",{text:q.body.replace("…","")}),bo),lpBox,
 h("div",null,h("button",{class:"btn ghost sm",type:"button",onclick:function(){fi.click()}},svg("img"),q.photos),fi,pv),
 h("div",{class:"row",style:"justify-content:flex-end;margin-top:16px"},h("button",{class:"btn ghost",type:"button",onclick:closeLayer},q.cancel),go2));
-var ov=h("div",{class:"ov",onclick:function(e){if(e.target===ov)closeLayer()}},sh);layer(ov);ti.focus()}
+var ov=h("div",{class:"ov",onclick:function(e){if(e.target===ov)closeLayer()}},sh);sh._discard=discard;layer(ov);ti.focus()}
 
 document.addEventListener("click",function(e){if(sortOpen&&!(e.target.closest&&e.target.closest(".sortwrap"))){sortOpen=false;render()}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&sortOpen){sortOpen=false;render()}});
@@ -306,8 +327,8 @@ sb.auth.updateUser({data:{marketing_opt_in:v,marketing_changed_at:new Date().toI
 sync();
 return h("div",{style:"margin-top:12px"},h("label",{class:"row",style:"gap:8px;align-items:flex-start;flex-wrap:nowrap"},cb,h("span",null,h("b",{text:q.mktLabel}),h("br"),h("span",{class:"sub",text:q.mktSub}))),h("div",{class:"row",style:"margin-top:8px"},btn))}
 var delOpen=false,delBusy=false;
-function removeFolder(b,f){try{return sb.storage.from(b).list(f,{limit:1000}).then(function(r){var n=((r&&r.data)||[]).map(function(x){return f+"/"+x.name}).filter(okPath);return n.length?sb.storage.from(b).remove(n):null}).catch(function(){})}catch(e){return Promise.resolve()}}
-function deleteAccount(btn){if(delBusy||!uid)return;delBusy=true;btn.disabled=true;var me=uid;Promise.all([removeFolder(BUCKET,me),removeFolder(AV,me)]).then(function(){return sb.rpc("delete_my_account")}).then(function(r){if(r&&r.error)throw r.error;delOpen=false;delBusy=false;toast(t().delDone);return sb.auth.signOut().catch(function(){})}).then(function(){loadAll()}).catch(function(){toast(t().delFail);delBusy=false;btn.disabled=false})}
+function removeFolder(b,f){try{return sb.storage.from(b).list(f,{limit:1000}).then(function(r){var n=((r&&r.data)||[]).map(function(x){return f+"/"+x.name}).filter(function(x){return okPath(x)||LPIMG.test(x)});return n.length?sb.storage.from(b).remove(n):null}).catch(function(){})}catch(e){return Promise.resolve()}}
+function deleteAccount(btn){if(delBusy||!uid)return;delBusy=true;btn.disabled=true;var me=uid;Promise.all([removeFolder(BUCKET,me),removeFolder(AV,me),removeFolder(LPB,me)]).then(function(){return sb.rpc("delete_my_account")}).then(function(r){if(r&&r.error)throw r.error;delOpen=false;delBusy=false;toast(t().delDone);return sb.auth.signOut().catch(function(){})}).then(function(){loadAll()}).catch(function(){toast(t().delFail);delBusy=false;btn.disabled=false})}
 function delPanel(q){var go=h("button",{class:"btn sm",type:"button",disabled:true,style:"background:var(--danger);border-color:var(--danger)"},q.delGo),cb=h("input",{type:"checkbox",id:"delchk"});cb.onchange=function(){go.disabled=!cb.checked};go.onclick=function(){deleteAccount(go)};
 return h("div",{class:"card",role:"group","aria-label":q.delTitle,style:"margin-top:10px"},h("b",{text:q.delTitle}),h("p",{class:"sub",text:q.delWarn}),h("label",{class:"row",style:"gap:8px;align-items:flex-start;margin:8px 0"},cb,h("span",{text:q.delChk})),h("div",{class:"row"},go,h("button",{class:"btn ghost sm",type:"button",onclick:function(){delOpen=false;render()}},q.delCancel)))}
 var myRep=null,myRepUid=null,myRepBusy=false,myRepErr=false,myRepStale=true;
@@ -344,7 +365,7 @@ repSec(q),
 h("div",{class:"row",style:"justify-content:space-between;margin-top:8px"},h("button",{class:"lnk",type:"button","aria-expanded":delOpen?"true":"false",onclick:function(){delOpen=!delOpen;render()}},q.delBtn),h("button",{class:"btn ghost sm",type:"button",onclick:function(){sb.auth.signOut()}},q.logout)),delOpen?delPanel(q):null)}
 /* ---------- data ---------- */
 function okPath(x){return typeof x==="string"&&/^[0-9a-f-]{36}\/[0-9a-f-]{36}\.jpg$/.test(x)}
-function mapPost(p){return{id:p.id,title:p.title||"",body:p.body||"",cat:LEGACY[p.cat]||p.cat,nick:p.nick||"",uid:p.user_id,ts:Date.parse(p.created_at),photos:(p.photos||[]).filter(okPath)}}
+function mapPost(p){return{id:p.id,title:p.title||"",body:p.body||"",cat:LEGACY[p.cat]||p.cat,nick:p.nick||"",uid:p.user_id,ts:Date.parse(p.created_at),photos:(p.photos||[]).filter(okPath),lp:cleanLP(p.link_preview)}}
 function mapComment(c){return{id:c.id,postId:c.post_id,parentId:c.parent_id,body:c.body||"",nick:c.nick||"",uid:c.user_id,ts:Date.parse(c.created_at),to:c.to_nick||"",toUid:c.to_uid||null,deleted:!!c.deleted}}
 function loadAll(){if(!sb)return Promise.resolve();
 return Promise.all([sb.from("posts").select("*").order("created_at",{ascending:false}).limit(200),sb.from("comments").select("*").order("created_at",{ascending:true}).limit(1000),sb.from("likes").select("target_id,user_id").limit(1000),sb.from("profiles").select("*").order("created_at",{ascending:false}).limit(1000)]).then(function(r){
