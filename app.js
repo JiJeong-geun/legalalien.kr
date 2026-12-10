@@ -175,7 +175,6 @@ CATS.forEach(function(c){var l=S.posts.filter(function(p){return p.cat===c}).sor
 secs.push(h("section",{class:"stack catsec"},h("div",{class:"row",style:"justify-content:space-between"},h("h2",{class:"h2",style:"margin:0",text:q.cat[c].replace(/^\S+\s+/,"")}),h("button",{class:"lnk",type:"button",onclick:function(){fcat=c;sort="top";go("home")}},q.seeMore+" →")),l.length?l.map(postCard):h("div",{class:"card empty",text:q.noCatPosts})))});
 return h("div",{class:"stack"},
 h("section",{class:"greet"},h("h1",{text:q.heroT}),h("p",{text:q.heroS})),
-h("button",{class:"card say divd",type:"button","aria-label":q.prompt,onclick:function(){needLogin()&&composer()}},avatarU(uid,"",40),sayT(q.prompt)),
 h("div",{class:"hot"},h("div",{class:"hotrow"},h("span",{class:"hotic","aria-hidden":"true",text:"🔥"}),h("b",{text:q.hotT}))),
 secs.length?secs:h("div",{class:"card empty",text:statusText(q.noQ)}))}
 var listY=0;
