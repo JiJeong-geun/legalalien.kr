@@ -3,13 +3,13 @@
 var CFG=window.LA_CONFIG||{},sb=null;
 try{if(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&window.supabase)sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY)}catch(e){sb=null}
 var BUCKET="post-photos",LPB="link-previews";
-var CATS=["talk","visa","life","exchange","work","market"],LEGACY={ask:"talk",meet:"talk",other:"talk",housing:"life",study:"visa"};
+var CATS=["beauty","visa","exchange","talk","work","market"],LEGACY={ask:"talk",meet:"talk",other:"talk",housing:"talk",life:"talk",study:"visa"};
 var T={
 en:{nav:{main:"Home",home:"Community",guide:"Tips",help:"Help",me:"My page"},
 heroT:"Hey there 👋",heroS:"Legal Alien is a hangout for foreigners living in Korea. Chat, ask, and swap tips.",
 prompt:"What's on your mind?",write:"Write",
 tips:[["💸","Min. wage 2026","₩10,320 / hr"],["🆕","From 1 Jan 2027","₩10,700 / hr"],["📝","Part-time work","Get permission first"],["🚨","Police","Call 112","112"],["🚑","Fire & ambulance","Call 119","119"]],
-cat:{all:"All",talk:"💬 Free talk",exchange:"🌏 Language exchange",life:"🍜 Food spots",visa:"🛂 Visa & admin",work:"💼 Jobs & hiring",market:"🛒 Market & giveaways"},
+cat:{all:"All",talk:"💬 Free talk",exchange:"🌏 Language exchange",beauty:"👕💄 Fashion·beauty",visa:"🛂 Visa·admin",work:"💼 Jobs·hiring",market:"🛒 Market·giveaways"},
 sortNew:"Latest",searchPh:"Search posts",clearQ:"Clear search",noRes:"No posts found. Try other words.",resN:" results",sortTop:"Hot",noQ:"It's quiet here… say hi and start the conversation! 👋",
 fT:"🧭 Survival tips for foreigners",fS:"Basics for anyone living in Korea, whatever your visa. Rules change, so double-check with Hi Korea and 1345. Last reviewed December 2026.",sT:"🎓 Survival tips for international students",sS:"Extra tips for students on D-2 and D-4 visas. Rules differ by school, so double-check with your school international office. Last reviewed December 2026.",
 f1:"📋 First things to do",f4:"📞 Emergency and helpline numbers",
@@ -38,7 +38,7 @@ ko:{nav:{main:"홈",home:"커뮤니티",guide:"꿀팁",help:"도움",me:"마이"
 heroT:"안녕하세요! 👋",heroS:"Legal Alien은 한국에서 생활하는 외국인들의 수다방이에요. 편하게 이야기하고, 묻고, 꿀팁을 나눠요.",
 prompt:"요즘 어떤 생각 하고 있나요?",write:"글쓰기",
 tips:[["💸","2026 최저시급","10,320원 / 시간"],["🆕","2027.1.1부터","10,700원 / 시간"],["📝","아르바이트","허가가 먼저예요"],["🚨","경찰","112","112"],["🚑","소방·구급","119","119"]],
-cat:{all:"전체",talk:"💬 자유수다",exchange:"🌏 언어교환",life:"🍜 맛집",visa:"🛂 비자·행정",work:"💼 취업·채용",market:"🛒 중고·나눔"},
+cat:{all:"전체",talk:"💬 자유수다",exchange:"🌏 언어교환",beauty:"👕💄 패션·뷰티",visa:"🛂 비자·행정",work:"💼 취업·채용",market:"🛒 중고·나눔"},
 sortNew:"최신",searchPh:"글 검색",clearQ:"검색어 지우기",noRes:"검색 결과가 없어요. 다른 단어로 찾아보세요.",resN:"개의 결과",sortTop:"인기",noQ:"아직 조용하네요… 먼저 인사하고 대화를 시작해 보세요! 👋",
 fT:"🧭 외국인 생존 꿀팁",fS:"비자 종류와 상관없이 한국에서 생활하는 모든 분을 위한 기본 정보예요. 규정은 바뀌니 Hi Korea와 1345에서 꼭 다시 확인하세요. 2026년 12월 기준입니다.",sT:"🎓 유학생 생존 꿀팁",sS:"D-2·D-4 유학생을 위한 추가 정보예요. 학교마다 다르니 우리 학교 국제처에 꼭 다시 확인하세요. 2026년 12월 기준입니다.",
 f1:"📋 먼저 해야 할 일",f4:"📞 긴급·상담 전화번호",
@@ -287,7 +287,7 @@ function composer(){var q=t(),imgs=[],cat="talk",
 ti=h("input",{class:"in",maxlength:"120",required:true,"aria-required":"true"}),bo=h("textarea",{class:"in",maxlength:"3000",placeholder:q.body,style:"min-height:140px"}),pv=h("div",{class:"pv"}),
 fi=h("input",{type:"file",accept:"image/*",multiple:true,style:"display:none"}),go2=h("button",{class:"btn",type:"button"},q.post),
 lp=null,lpU="",lpTok=0,lpTm=0,lpSkip={},posted=false,lpBox=h("div",{class:"lpbox"});
-var sel=h("select",{class:"in"},CATS.map(function(c){return h("option",{value:c,text:q.cat[c]})}));sel.onchange=function(){cat=sel.value};
+var sel=h("select",{class:"in"},CATS.map(function(c){return h("option",{value:c,text:q.cat[c]})}));sel.value=cat;sel.onchange=function(){cat=sel.value};
 function lpDrop(){if(lp&&lp.img&&sb)sb.storage.from(LPB).remove([lp.img]).catch(function(){})}
 function lpClear(){lpTok++;lpDrop();lp=null;lpU="";lpBox.textContent=""}
 function lpDraw(){lpBox.textContent="";if(!lp)return;lpBox.append(h("div",{class:"lpwrap"},lpCard(lp,true,true),h("button",{type:"button",class:"lpx","aria-label":q.lpRemove,title:q.lpRemove,onclick:function(){lpSkip[lpU]=true;var keep=lpU;lpTok++;lpDrop();lp=null;lpBox.textContent="";lpU=keep}},"×")))}
