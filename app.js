@@ -210,13 +210,12 @@ function noticeSec(board){var q=t(),l=ntList(board);if(!l.length)return null;var
 return h("section",{class:"stack ntsec"+(board==="home"?"":" ntb"),"aria-label":q.noticeT},(board==="home"||l.length>5)?h("div",{class:"row",style:"justify-content:space-between"},board==="home"?h("h2",{class:"h2",style:"margin:0",text:q.noticeT}):h("span"),
 l.length>5?h("button",{class:"lnk",type:"button","aria-expanded":String(ntOpen),onclick:function(){ntOpen=!ntOpen;render()}},ntOpen?q.noticeLess:q.noticeMore+" ("+l.length+")"):null):null,
 h("div",{class:"plist"},show.map(noticeRow)))}
-function vHome(){var q=t(),score=function(p){return likeN(p.id)*2+(CC[p.id]||0)},secs=[];
-CATS.forEach(function(c){var l=S.posts.filter(function(p){return p.cat===c}).sort(function(a,b){return score(b)-score(a)||b.ts-a.ts}).slice(0,3);
-secs.push(h("section",{class:"stack catsec"},h("div",{class:"row",style:"justify-content:space-between"},h("h2",{class:"h2",style:"margin:0",text:q.cat[c].replace(/^\S+\s+/,"")}),h("button",{class:"lnk",type:"button",onclick:function(){fcat=c;sort="top";go("home")}},q.seeMore+" →")),l.length?l.map(postCard):h("div",{class:"card empty",text:q.noCatPosts})))});
+function vHome(){var q=t(),score=function(p){return likeN(p.id)*2+(CC[p.id]||0)},
+top=S.posts.slice().sort(function(a,b){return score(b)-score(a)||b.ts-a.ts}).slice(0,15);
 return h("div",{class:"stack"},
 h("section",{class:"greet"},h("h1",{text:q.heroT}),h("p",{text:q.heroS})),noticeSec("home"),
-h("div",{class:"hot"},h("div",{class:"hotrow"},h("span",{class:"hotic","aria-hidden":"true",text:"🔥"}),h("b",{text:q.hotT}))),
-secs.length?secs:h("div",{class:"card empty",text:statusText(q.noQ)}))}
+h("div",{class:"hot"},h("div",{class:"hotrow"},h("span",{class:"hotic","aria-hidden":"true",text:"🔥"}),h("b",{text:q.hotT}),h("button",{class:"lnk",type:"button",style:"margin-left:auto",onclick:function(){fcat="all";sort="new";go("home")}},q.seeMore+" →"))),
+top.length?h("div",{class:"stack"},top.map(postCard)):h("div",{class:"card empty",text:statusText(q.noQ)}))}
 var listY=0;
 function openPost(p){if(view!=="main")view="home";listY=scrollY;open=p.id;draft={c:"",r:"",to:null};try{history.pushState({post:p.id},"",location.hash||"#"+view)}catch(e){}scrollTo(0,0);render()}
 function closePost(){if(history.state&&history.state.post){history.back();return}open=null;render();scrollTo(0,listY)}
