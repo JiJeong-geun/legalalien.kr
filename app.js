@@ -174,6 +174,7 @@ return h("div",{class:"stack"},
 searchBar(null,paint),
 h("button",{class:"card say",type:"button","aria-label":q.prompt,onclick:function(){needLogin()&&composer()}},avatarU(uid,"",40),sayT(q.prompt)),
 h("div",{class:"chips",role:"group"},["all"].concat(CATS).map(function(c){return h("button",{class:"pill",type:"button","aria-pressed":String(fcat===c),onclick:function(){var sl=this.parentNode.scrollLeft;fcat=c;render();var n=document.querySelector(".chips");if(n)n.scrollLeft=sl}},q.cat[c])})),
+fcat!=="all"?noticeSec(fcat):null,
 h("div",{class:"row vmrow",role:"group","aria-label":q.vmLabel},[["card",q.vmCard,"vcard"],["title",q.vmTitle,"vlist"],["photo",q.vmPhoto,"vthumb"]].filter(function(m){return VM.indexOf(m[0])>-1}).map(function(m){return h("button",{class:"pill vm",type:"button",title:m[1],"aria-label":m[1],"aria-pressed":String(vm===m[0]),onclick:function(){vm=m[0];ls("la_vm",vm);render()}},svg(m[2]))}),h("span",{class:"sortwrap"},h("button",{class:"pill sortbtn",type:"button","aria-haspopup":"listbox","aria-expanded":String(sortOpen),onclick:function(){sortOpen=!sortOpen;render()}},sort==="new"?q.sortNew:q.sortTop,svg("down")),sortOpen?h("div",{class:"smenu",role:"listbox"},[["new",q.sortNew],["top",q.sortTop]].map(function(o){return h("button",{type:"button",role:"option","aria-selected":String(sort===o[0]),onclick:function(){sort=o[0];sortOpen=false;render()}},h("span",{text:o[1]}),sort===o[0]?svg("check"):null)})):null)),
 res)}
 function postRow(p,thumb){var q=t(),cn=q.cat[p.cat]||q.cat.talk,ttl=p.title||p.body.split("\n")[0].slice(0,80),n=p.photos?p.photos.length:0,
@@ -182,11 +183,13 @@ return h("article",{class:"prow",tabindex:"0",role:"button",onclick:function(){o
 /* ---------- notices (written in the admin page) ---------- */
 var NT=[],ntOpen=false,NTIMG=/^[0-9a-f-]{36}\.(jpg|png|webp|gif)$/;
 function ntImgUrl(path){return sb.storage.from("notice-images").getPublicUrl(path).data.publicUrl}
+var NTB=["home","talk","exchange","beauty","visa","work","market"];
+function ntBoards(b){var l=Array.isArray(b)?b.filter(function(k){return NTB.indexOf(k)>-1}):[];return l.length?l:["home"]}
 function cleanNotice(x){if(!x||typeof x.id!=="string"||typeof x.title!=="string"||!x.title.trim())return null;var ts=Date.parse(x.publish_at);
-return{id:x.id,title:x.title.slice(0,120),body:typeof x.body==="string"?x.body.slice(0,5000):"",photos:(Array.isArray(x.photos)?x.photos:[]).filter(function(f){return typeof f==="string"&&NTIMG.test(f)}).slice(0,5),pinned:x.pinned===true,lang:x.lang==="en"||x.lang==="ko"?x.lang:"all",ts:isNaN(ts)?Date.now():ts}}
+return{id:x.id,title:x.title.slice(0,120),body:typeof x.body==="string"?x.body.slice(0,5000):"",photos:(Array.isArray(x.photos)?x.photos:[]).filter(function(f){return typeof f==="string"&&NTIMG.test(f)}).slice(0,5),pinned:x.pinned===true,lang:x.lang==="en"||x.lang==="ko"?x.lang:"all",boards:ntBoards(x.boards),ts:isNaN(ts)?Date.now():ts}}
 function loadNotices(){if(!sb)return;sb.rpc("public_notices").then(function(r){if(r.error||!Array.isArray(r.data))return;NT=r.data.map(cleanNotice).filter(Boolean);
-if(view==="main"&&open===null&&!document.getElementById("layer").firstChild)render()},function(){})}
-function ntList(){return NT.filter(function(n){return n.lang==="all"||n.lang===lang}).sort(function(a,b){return (b.pinned-a.pinned)||b.ts-a.ts})}
+if((view==="main"||view==="home")&&open===null&&!document.getElementById("layer").firstChild)render()},function(){})}
+function ntList(board){return NT.filter(function(n){return (n.lang==="all"||n.lang===lang)&&n.boards.indexOf(board||"home")>-1}).sort(function(a,b){return (b.pinned-a.pinned)||b.ts-a.ts})}
 function linkText(text){var f=document.createDocumentFragment(),re=/https?:\/\/[^\s<>"'`]+/gi,i=0,m;text=String(text||"");
 while((m=re.exec(text))){var u=m[0].replace(/[.,;:!?)\]}>]+$/,""),at=m.index;if(at>i)f.append(text.slice(i,at));
 if(u.length>=8){f.append(h("a",{href:u,target:"_blank",rel:"noopener noreferrer nofollow ugc",text:u}));i=at+u.length;re.lastIndex=i}else{f.append(m[0]);i=at+m[0].length}}
@@ -203,7 +206,7 @@ n.photos.length?h("div",{class:"photos"},n.photos.map(function(f){var u=ntImgUrl
 var ov=h("div",{class:"ov",onclick:function(e){if(e.target===ov)shut()}},sh);layer(ov);x.focus()}
 function noticeRow(n){var q=t();return h("article",{class:"prow ntrow"+(n.pinned?" pin":""),tabindex:"0",role:"button",onclick:function(){openNotice(n)},onkeydown:function(e){if(e.key==="Enter")openNotice(n)}},
 h("div",{class:"pmain"},h("b",{class:"pt"},n.pinned?h("span",{class:"pinic","aria-label":q.noticePin,text:"📌 "}):null,n.title),h("small",{text:NTAUTHOR+(n.photos.length?" · 📷 "+n.photos.length:"")})))}
-function noticeSec(){var q=t(),l=ntList();if(!l.length)return null;var show=ntOpen?l:l.slice(0,5);
+function noticeSec(board){var q=t(),l=ntList(board);if(!l.length)return null;var show=ntOpen?l:l.slice(0,5);
 return h("section",{class:"stack ntsec","aria-label":q.noticeT},h("div",{class:"row",style:"justify-content:space-between"},h("h2",{class:"h2",style:"margin:0",text:q.noticeT}),
 l.length>5?h("button",{class:"lnk",type:"button","aria-expanded":String(ntOpen),onclick:function(){ntOpen=!ntOpen;render()}},ntOpen?q.noticeLess:q.noticeMore+" ("+l.length+")"):null),
 h("div",{class:"plist"},show.map(noticeRow)))}
@@ -211,7 +214,7 @@ function vHome(){var q=t(),score=function(p){return likeN(p.id)*2+(CC[p.id]||0)}
 CATS.forEach(function(c){var l=S.posts.filter(function(p){return p.cat===c}).sort(function(a,b){return score(b)-score(a)||b.ts-a.ts}).slice(0,3);
 secs.push(h("section",{class:"stack catsec"},h("div",{class:"row",style:"justify-content:space-between"},h("h2",{class:"h2",style:"margin:0",text:q.cat[c].replace(/^\S+\s+/,"")}),h("button",{class:"lnk",type:"button",onclick:function(){fcat=c;sort="top";go("home")}},q.seeMore+" →")),l.length?l.map(postCard):h("div",{class:"card empty",text:q.noCatPosts})))});
 return h("div",{class:"stack"},
-h("section",{class:"greet"},h("h1",{text:q.heroT}),h("p",{text:q.heroS})),noticeSec(),
+h("section",{class:"greet"},h("h1",{text:q.heroT}),h("p",{text:q.heroS})),noticeSec("home"),
 h("div",{class:"hot"},h("div",{class:"hotrow"},h("span",{class:"hotic","aria-hidden":"true",text:"🔥"}),h("b",{text:q.hotT}))),
 secs.length?secs:h("div",{class:"card empty",text:statusText(q.noQ)}))}
 var listY=0;
