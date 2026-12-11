@@ -74,7 +74,7 @@ function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorag
 var lang=ls("la_lang")==="ko"?"ko":"en";
 var sq="",view="main",open=null,fcat="all",sort="new",user=null,uid=null,timedOut=false,pending=false;
 var S={posts:[],comments:[],likes:[],ok:false};
-var sortOpen=false,PR={},ensuring=false,SHOW_PHOTO_VIEW=false,VM=SHOW_PHOTO_VIEW?["card","title","photo"]:["card","title"],vm=VM.indexOf(ls("la_vm"))>-1?ls("la_vm"):"card"; /* set SHOW_PHOTO_VIEW to true to bring back the "photos + titles" view */
+var repOpen=false,sortOpen=false,PR={},ensuring=false,SHOW_PHOTO_VIEW=false,VM=SHOW_PHOTO_VIEW?["card","title","photo"]:["card","title"],vm=VM.indexOf(ls("la_vm"))>-1?ls("la_vm"):"card"; /* set SHOW_PHOTO_VIEW to true to bring back the "photos + titles" view */
 var LK={},CC={},draft={c:"",r:"",to:null},focusReply=false;
 function t(){return T[lang]}
 function uuid(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();var b=new Uint8Array(16);crypto.getRandomValues(b);b[6]=b[6]&15|64;b[8]=b[8]&63|128;var x=Array.prototype.map.call(b,function(n){return(n+256).toString(16).slice(1)}).join("");return x.slice(0,8)+"-"+x.slice(8,12)+"-"+x.slice(12,16)+"-"+x.slice(16,20)+"-"+x.slice(20)}
@@ -275,8 +275,13 @@ function uniCard(r){var d=h("details",{class:"card uni"},h("summary",null,h("spa
 function vHelp(){var q=t(),sel=h("select",{class:"in",id:"rt"},q.rTypes.map(function(x,i){return h("option",{value:String(i),text:x})})),pl=h("input",{class:"in",id:"rp",maxlength:"120"}),tx=h("textarea",{class:"in",id:"rx",maxlength:"2000"}),btn=h("button",{class:"btn",type:"button"},q.rSend);
 btn.onclick=function(){if(!needLogin())return;if(tx.value.trim().length<5){toast(q.need);return}btn.disabled=true;
 sb.from("reports").insert({type:q.rTypes[+sel.value]||"",place:pl.value.trim(),details:tx.value.trim(),lang:lang}).then(function(r){if(r.error)toast(q.saveFail);else{tx.value="";pl.value="";toast(q.rDone);repChanged()}btn.disabled=false})};
-return h("div",{class:"stack"},h("div",{class:"tips"},q.tips.map(function(x){var k=[h("b",{text:x[0]+" "+x[1]}),h("span",{text:x[2]})];return x[3]?h("a",{class:"tip",href:"tel:"+x[3],"aria-label":x[1]+", "+x[2]},k):h("div",{class:"tip"},k)})),h("h1",{style:"font-size:24px",text:q.safeT}),h("p",{class:"sub",text:q.safeS}),
-h("div",{class:"card"},h("label",{class:"field",style:"margin-top:0"},h("span",{text:q.rType}),sel),h("label",{class:"field"},h("span",{text:q.rPlace}),pl),h("label",{class:"field"},h("span",{text:q.rText}),tx),btn),h("div",{class:"notice",text:q.legal}),
+var rbox=h("div",{class:"stack",id:"rbox",hidden:!repOpen},h("div",{class:"card"},h("label",{class:"field",style:"margin-top:0"},h("span",{text:q.rType}),sel),h("label",{class:"field"},h("span",{text:q.rPlace}),pl),h("label",{class:"field"},h("span",{text:q.rText}),tx),btn),h("div",{class:"notice",text:q.legal})),
+rarrow=h("span",{class:"rarr","aria-hidden":"true",text:"▾"}),
+rtog=h("button",{class:"rtog",type:"button","aria-expanded":String(repOpen),"aria-controls":"rbox"},h("span",{text:q.safeT}),rarrow);
+if(repOpen)rtog.classList.add("open");
+rtog.onclick=function(){repOpen=!repOpen;rbox.hidden=!repOpen;rtog.setAttribute("aria-expanded",String(repOpen));rtog.classList.toggle("open",repOpen)};
+return h("div",{class:"stack"},h("div",{class:"tips"},q.tips.map(function(x){var k=[h("b",{text:x[0]+" "+x[1]}),h("span",{text:x[2]})];return x[3]?h("a",{class:"tip",href:"tel:"+x[3],"aria-label":x[1]+", "+x[2]},k):h("div",{class:"tip"},k)})),h("h1",{style:"font-size:24px"},rtog),h("p",{class:"sub",text:q.safeS}),
+rbox,
 h("div",{class:"hsec"},h("h1",{style:"font-size:24px",text:q.helpT}),h("p",{class:"sub",text:q.helpS})),
 h("div",{class:"stack hgap"},q.res.slice(0,3).map(function(r){var inner=[h("b",{text:r[0]}),h("span",{text:r[1]})];return r[2]?h("a",{class:"card res",href:r[2],target:"_blank",rel:"noopener noreferrer"},inner):h("div",{class:"card res"},inner)})),
 h("div",{class:"phones hgap",role:"list"},q.phones.map(function(p){return h("a",{class:"pn",role:"listitem",href:"tel:"+p[0],"aria-label":p[1]+", "+p[3]+". "+p[4]},h("div",{class:"no"},h("i",{"aria-hidden":"true",text:p[2]}),p[1]),h("b",{text:p[3]}),h("span",{text:p[4]}),h("em",{text:p[5]}))})),
